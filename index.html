@@ -3,51 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#06140f">
-<title>MADHU AI • Bastar</title>
+<meta name="theme-color" content="#071712">
+<title>MADHU AI</title>
 <style>
 :root{
-  --bg:#06140f;
-  --panel:rgba(13, 30, 23, 0.86);
-  --line:rgba(245, 185, 66, 0.30);
+  --bg:#071712;
+  --panel:#0e221b;
+  --line:rgba(245, 178, 56, 0.25);
   --text:#f7f5ef;
   --muted:#b7c9be;
-  --gold:#f5b942;
+  --gold:#f5b238;
   --emerald:#1fd18b;
   --terracotta:#d9532f;
 }
 *{box-sizing:border-box}
 body{
   margin:0;
-  background:radial-gradient(circle at 50% 18%, #183828 0%, #0a1d16 58%, #040e0a 100%);
+  background:radial-gradient(circle at 50% 15%, #163024 0%, #091a14 60%, #05100c 100%);
   color:var(--text);
   font-family:system-ui,-apple-system,sans-serif;
   min-height:100vh;
   overflow-x:hidden;
-}
-
-.bastar-bg{
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-}
-.bastar-bg-img{
-  position:absolute;
-  width:min(92vw, 430px);
-  height:min(92vw, 430px);
-  object-fit:contain;
-  opacity:0.13;
-  filter:sepia(0.35) saturate(1.2);
-}
-.bastar-emblem{
-  width:min(92vw, 430px);
-  height:min(92vw, 430px);
-  opacity:0.16;
 }
 
 header, main{
@@ -57,7 +33,7 @@ header, main{
   margin:auto;
 }
 header{
-  padding:15px 18px 8px;
+  padding:16px 18px 8px;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -73,16 +49,16 @@ main{padding:8px 16px 96px}
   display:flex;
   flex-direction:column;
   align-items:center;
-  padding:6px 0 12px;
+  padding:8px 0 12px;
 }
 .avatar-wrap{
-  width:142px;
-  height:142px;
+  width:144px;
+  height:144px;
   border-radius:50%;
   overflow:hidden;
   border:3px solid var(--gold);
-  box-shadow:0 0 28px rgba(245,185,66,0.35);
-  background:#0e251c;
+  box-shadow:0 0 24px rgba(245,178,56,0.3);
+  background:#0f261e;
 }
 .avatar-wrap img{
   width:100%;
@@ -108,7 +84,6 @@ main{padding:8px 16px 96px}
   width:58px;height:58px;border-radius:50%;border:none;
   background:linear-gradient(135deg, #1fd18b, #d9532f);
   color:#fff;font-size:24px;cursor:pointer;
-  box-shadow:0 6px 18px rgba(0,0,0,0.35);
 }
 .small-btn{
   padding:9px 13px;border-radius:14px;
@@ -116,7 +91,7 @@ main{padding:8px 16px 96px}
   background:#122920;color:#fff;font-size:12px;font-weight:600;cursor:pointer;
 }
 .small-btn.active{
-  background:rgba(245,185,66,0.22);
+  background:rgba(245,178,56,0.22);
   border-color:var(--gold);
   color:var(--gold);
 }
@@ -127,39 +102,16 @@ main{padding:8px 16px 96px}
   border-radius:18px;
   padding:14px;
   margin-bottom:12px;
-  backdrop-filter:blur(4px);
 }
 .card-head{
   display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;
 }
 h2{font-size:14px;margin:0;color:#f7e7be}
 
-.creator-banner{
-  text-align:center;
-  padding:9px 12px;
-  border-radius:14px;
-  background:linear-gradient(90deg, rgba(245,185,66,0.10), rgba(31,209,139,0.10));
-  border:1px solid rgba(245,185,66,0.28);
-  margin-bottom:12px;
-  font-size:12px;
-  color:#f7e7be;
-}
-.creator-banner strong{color:var(--gold)}
-
-.dash-grid{
-  display:grid;grid-template-columns:1fr 1fr;gap:8px;
-}
-.dash-btn{
-  padding:10px 11px;border-radius:12px;border:1px solid var(--line);
-  background:#0a1c15;color:#f7f5ef;font-size:12px;font-weight:600;
-  text-align:left;cursor:pointer;
-}
-.dash-btn span{display:block;font-size:11px;color:var(--gold);margin-top:2px}
-
 .row{display:flex;gap:8px}
 input, select, textarea{
   width:100%;padding:10px 12px;border-radius:11px;
-  border:1px solid rgba(245,185,66,0.3);
+  border:1px solid rgba(245,178,56,0.3);
   background:#071610;color:#fff;font-size:13px;font-family:inherit;
 }
 .row input{flex:1}
@@ -204,25 +156,10 @@ nav button.active{color:var(--gold);font-weight:700}
 </head>
 <body>
 
-<div class="bastar-bg">
-  <img src="bastar-bg.png" alt="" class="bastar-bg-img" onerror="this.style.display='none'">
-  <svg class="bastar-emblem" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="200" cy="200" r="186" stroke="#f5b942" stroke-width="5"/>
-    <circle cx="200" cy="200" r="174" stroke="#f5b942" stroke-width="1.5" stroke-dasharray="4 4"/>
-    <circle cx="200" cy="200" r="164" stroke="#f5b942" stroke-width="2.5"/>
-    <path d="M200 62 C185 95, 178 122, 182 146 M200 56 C200 92, 200 120, 200 146 M200 62 C215 95, 222 122, 218 146" stroke="#f5b942" stroke-width="3" stroke-linecap="round"/>
-    <path d="M168 82 C164 108, 168 128, 176 146 M232 82 C236 108, 232 128, 224 146" stroke="#f5b942" stroke-width="2.5" stroke-linecap="round"/>
-    <rect x="172" y="146" width="56" height="12" rx="4" stroke="#f5b942" stroke-width="2"/>
-    <polygon points="145,220 255,220 200,325" stroke="#f5b942" stroke-width="2.2" fill="none"/>
-    <polygon points="162,232 238,232 200,304" stroke="#f5b942" stroke-width="1.4" fill="none"/>
-    <line x1="145" y1="205" x2="255" y2="205" stroke="#f5b942" stroke-width="2"/>
-  </svg>
-</div>
-
 <header>
   <div>
     <h1>MADHU <span>AI</span></h1>
-    <div class="sub">बस्तर की पहचान • आत्मीय साथी</div>
+    <div class="sub">आत्मीय साथी • सरल व तेज़</div>
   </div>
   <button type="button" class="mini" id="btnVoiceToggle">🔊 आवाज़: चालू</button>
 </header>
@@ -233,48 +170,20 @@ nav button.active{color:var(--gold);font-weight:700}
       <div class="avatar-wrap">
         <img src="madhu-avatar.png" alt="MADHU AI" onerror="this.style.display='none'">
       </div>
-      <div class="status" id="status">तैयार हूँ — “Hey Madhu” चालू करें या माइक दबाएं</div>
+      <div class="status" id="status">तैयार हूँ — “हे मधु” बोलें या माइक दबाएं</div>
       <div class="controls">
         <button type="button" class="small-btn" id="btnCam">📷 कैमरा</button>
         <button type="button" class="mic-btn" id="btnMic">🎙️</button>
-        <button type="button" class="small-btn" id="btnWakeToggle">👂 Hey Madhu: बंद</button>
+        <button type="button" class="small-btn" id="btnWakeToggle">👂 हे मधु: बंद</button>
         <button type="button" class="small-btn" id="btnGal">🖼️ गैलरी</button>
       </div>
       <input id="camInput" type="file" accept="image/*" capture="environment" class="hidden">
       <input id="galInput" type="file" accept="image/*" class="hidden">
     </div>
 
-    <div class="creator-banner">
-      🌿 बस्तर की माटी और संस्कृति से प्रेरित • निर्मित: <strong>अक्षय कुमार (बस्तर)</strong>
-    </div>
-
-    <div class="card">
-      <div class="card-head">
-        <h2>📊 डैशबोर्ड</h2>
-      </div>
-      <div class="dash-grid">
-        <button type="button" class="dash-btn" id="btnQuickBastar">
-          🌿 बस्तर संस्कृति व स्थल
-          <span>कोंडागांव और बस्तर की बात</span>
-        </button>
-        <button type="button" class="dash-btn" id="btnQuickCreative">
-          🎵 गीत व रील विचार
-          <span>रचनात्मक सुझाव लें</span>
-        </button>
-        <button type="button" class="dash-btn" id="btnQuickPlan">
-          📝 आज की योजना
-          <span>काम और सलाह</span>
-        </button>
-        <button type="button" class="dash-btn" id="btnStopSpeak">
-          🔇 आवाज़ रोकें
-          <span>बोलना तुरंत बंद करें</span>
-        </button>
-      </div>
-    </div>
-
     <div class="card">
       <div class="row">
-        <input id="chatIn" type="text" placeholder="यहाँ लिखें (जैसे Hii) या बोलें..." autocomplete="off">
+        <input id="chatIn" type="text" placeholder="यहाँ लिखें (जैसे Hii)..." autocomplete="off">
         <button type="button" class="primary" id="btnAsk">पूछें</button>
       </div>
     </div>
@@ -282,9 +191,12 @@ nav button.active{color:var(--gold);font-weight:700}
     <div class="card">
       <div class="card-head">
         <h2>💬 मधु का जवाब</h2>
-        <button type="button" class="mini" id="btnSpeakNow">🔊 फिर सुनाएं</button>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="mini" id="btnStopSpeak">🔇 चुप</button>
+          <button type="button" class="mini" id="btnSpeakNow">🔊 सुनाएं</button>
+        </div>
       </div>
-      <div class="reply" id="reply">नमस्ते अक्षय जी! मैं आपकी MADHU AI हूँ। बताइए आज हम किस विषय पर बात या काम करें?</div>
+      <div class="reply" id="reply">नमस्ते अक्षय जी! मैं आपकी MADHU AI हूँ। बताइए, आज क्या बात करनी है?</div>
     </div>
   </section>
 
@@ -330,32 +242,31 @@ nav button.active{color:var(--gold);font-weight:700}
       <label class="field-label">जवाब देने का अंदाज़</label>
       <select id="setStyle">
         <option value="friendly">आत्मीय, सरल और सीधा (पसंदीदा)</option>
-        <option value="short">बहुत छोटा और संक्षिप्त</option>
+        <option value="short">छोटा और संक्षिप्त</option>
         <option value="detailed">विस्तार से समझाने वाला</option>
-        <option value="creative">रचनात्मक (गीत, कहानी व विचार)</option>
       </select>
 
-      <label class="field-label">बोलने की गति (Voice Speed)</label>
+      <label class="field-label">बोलने की गति</label>
       <select id="setSpeed">
         <option value="0.9">धीमी (0.9x)</option>
         <option value="1.0" selected>सामान्य (1.0x)</option>
         <option value="1.15">थोड़ी तेज़ (1.15x)</option>
       </select>
 
-      <label class="field-label">निर्माता / व्यक्तिगत परिचय</label>
-      <textarea id="setProfile" rows="3" placeholder="जैसे: मेरा नाम अक्षय कुमार है, मैं बस्तर (कोंडागांव) से हूँ..."></textarea>
+      <label class="field-label">व्यक्तिगत परिचय</label>
+      <textarea id="setProfile" rows="2" placeholder="अक्षय कुमार, बस्तर (कोंडागांव)"></textarea>
 
       <div style="margin-top:12px">
-        <button type="button" class="primary" style="width:100%" id="btnSaveSettings">सभी सेटिंग्स सेव करें</button>
+        <button type="button" class="primary" style="width:100%" id="btnSaveSettings">सेटिंग्स सेव करें</button>
       </div>
-      <div class="sub" id="keyStatus" style="margin-top:8px">सेटिंग्स यहाँ सुरक्षित रहती हैं।</div>
+      <div class="sub" id="keyStatus" style="margin-top:8px">सेटिंग्स यहाँ सेव होती हैं।</div>
     </div>
   </section>
 </main>
 
 <nav>
   <button type="button" class="active" data-tab="home">🏠<span>Assistant</span></button>
-  <button type="button" class="active" data-tab="history">🕒<span>History</span></button>
+  <button type="button" data-tab="history">🕒<span>History</span></button>
   <button type="button" data-tab="tasks">✅<span>Tasks</span></button>
   <button type="button" data-tab="notes">📝<span>Notes</span></button>
   <button type="button" data-tab="settings">⚙️<span>Settings</span></button>
@@ -364,8 +275,8 @@ nav button.active{color:var(--gold);font-weight:700}
 <script>
 (function(){
   const $ = id => document.getElementById(id);
-  const SETTINGS_KEY = 'madhu_ai_settings_v2';
-  let historyPairs = JSON.parse(localStorage.getItem('madhu_hist_v2') || '[]');
+  const SETTINGS_KEY = 'madhu_ai_clean_settings';
+  let historyPairs = JSON.parse(localStorage.getItem('madhu_clean_hist') || '[]');
   let imgBase64 = null;
   let imgMime = null;
   let voiceEnabled = true;
@@ -378,7 +289,7 @@ nav button.active{color:var(--gold);font-weight:700}
       key: localStorage.getItem('madhu_gemini_key') || '',
       style: 'friendly',
       speed: '1.0',
-      profile: 'निर्माता: अक्षय कुमार, बस्तर (कोंडागांव), छत्तीसगढ़। बस्तर की संस्कृति, यात्रा और रचनात्मक कार्यों में रुचि।'
+      profile: 'अक्षय कुमार, बस्तर (कोंडागांव)'
     };
     try {
       return Object.assign(def, JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}'));
@@ -405,12 +316,11 @@ nav button.active{color:var(--gold);font-weight:700}
     };
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(s));
     if(s.key) localStorage.setItem('madhu_gemini_key', s.key);
-    $('keyStatus').textContent = '✅ सभी सेटिंग्स सुरक्षित सेव हो गईं!';
+    $('keyStatus').textContent = '✅ सेटिंग्स सेव हो गईं!';
   });
 
   function speakText(text){
-    if(!voiceEnabled || !text) return;
-    if(!('speechSynthesis' in window)) return;
+    if(!voiceEnabled || !text || !('speechSynthesis' in window)) return;
     try {
       window.speechSynthesis.cancel();
       const s = getSettings();
@@ -422,7 +332,7 @@ nav button.active{color:var(--gold);font-weight:700}
       if(hiVoice) utter.voice = hiVoice;
       utter.onstart = () => { $('status').textContent = '🔊 बोल रही हूँ...'; };
       utter.onend = () => {
-        $('status').textContent = wakeMode ? '👂 “हे मधु” सुन रही हूँ...' : '✅ जवाब तैयार';
+        $('status').textContent = wakeMode ? '👂 “हे मधु” सुन रही हूँ...' : '✅ तैयार हूँ';
       };
       window.speechSynthesis.speak(utter);
     } catch(e){}
@@ -451,9 +361,9 @@ nav button.active{color:var(--gold);font-weight:700}
   function startWakeListener(){
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if(!SR){
-      $('status').textContent = 'इस व्यू में लगातार सुनने की सुविधा नहीं है — Chrome खोलें या माइक दबाएं।';
+      $('status').textContent = 'Chrome में खोलें या 🎙️ माइक दबाएं';
       wakeMode = false;
-      $('btnWakeToggle').textContent = '👂 Hey Madhu: बंद';
+      $('btnWakeToggle').textContent = '👂 हे मधु: बंद';
       $('btnWakeToggle').classList.remove('active');
       return;
     }
@@ -473,14 +383,14 @@ nav button.active{color:var(--gold);font-weight:700}
               $('chatIn').value = cleaned;
               sendPrompt();
             } else if(res.isFinal) {
-              $('status').textContent = 'जी अक्षय जी, बोलिए मैं सुन रही हूँ...';
+              $('status').textContent = 'जी अक्षय जी, बोलिए...';
               speakText('जी अक्षय जी, बोलिए');
             }
           }
         }
       };
       wakeRec.onerror = () => {
-        $('status').textContent = 'माइक की अनुमति दें या 🎙️ माइक दबाएं';
+        $('status').textContent = 'माइक अनुमति दें या 🎙️ माइक दबाएं';
       };
       wakeRec.onend = () => {
         if(wakeMode){
@@ -496,7 +406,7 @@ nav button.active{color:var(--gold);font-weight:700}
 
   $('btnWakeToggle').addEventListener('click', () => {
     wakeMode = !wakeMode;
-    $('btnWakeToggle').textContent = wakeMode ? '👂 Hey Madhu: चालू' : '👂 Hey Madhu: बंद';
+    $('btnWakeToggle').textContent = wakeMode ? '👂 हे मधु: चालू' : '👂 हे मधु: बंद';
     $('btnWakeToggle').classList.toggle('active', wakeMode);
     if(wakeMode){
       startWakeListener();
@@ -504,19 +414,6 @@ nav button.active{color:var(--gold);font-weight:700}
       if(wakeRec){ try { wakeRec.stop(); } catch(e){} wakeRec = null; }
       $('status').textContent = 'तैयार हूँ — लिखें या माइक दबाएं';
     }
-  });
-
-  $('btnQuickBastar').addEventListener('click', () => {
-    $('chatIn').value = 'बस्तर और कोंडागांव की संस्कृति और प्रमुख स्थलों के बारे में आत्मीय अंदाज़ में बताएं।';
-    sendPrompt();
-  });
-  $('btnQuickCreative').addEventListener('click', () => {
-    $('chatIn').value = 'बस्तर की सुंदरता पर एक छोटे वीडियो या गीत के लिए 3 रचनात्मक विचार दें।';
-    sendPrompt();
-  });
-  $('btnQuickPlan').addEventListener('click', () => {
-    $('chatIn').value = 'आज के दिन को बेहतर और उत्पादक बनाने के लिए 3 सरल सुझाव दें।';
-    sendPrompt();
   });
 
   function showTab(tab){
@@ -565,7 +462,7 @@ nav button.active{color:var(--gold);font-weight:700}
 
   $('btnClearHist').addEventListener('click', () => {
     historyPairs = [];
-    localStorage.removeItem('madhu_hist_v2');
+    localStorage.removeItem('madhu_clean_hist');
     renderHistory();
   });
 
@@ -575,23 +472,124 @@ nav button.active{color:var(--gold);font-weight:700}
     const s = getSettings();
     if(!s.key){
       $('status').textContent = '⚠️ Settings में API Key सेव करें';
-      $('reply').textContent = '⚠️ कृपया नीचे "Settings" टैब में जाकर अपनी Gemini API Key डालें और सेव करें, तभी "Hii" या किसी भी सवाल का जवाब आ पाएगा।';
+      $('reply').textContent = '⚠️ कृपया नीचे "Settings" टैब में अपनी Gemini API Key डालकर सेव करें।';
       return;
     }
 
     if('speechSynthesis' in window) window.speechSynthesis.cancel();
     $('chatIn').value = '';
-    $('status').textContent = '⏳ जवाब तैयार हो रहा है...';
+    $('status').textContent = '⏳ जवाब आ रहा है...';
     $('reply').textContent = 'प्रतीक्षा करें...';
 
     const styleMap = {
-      friendly: 'तुम MADHU AI हो। बिल्कुल एक आत्मीय, समझदार और भरोसेमंद साथी की तरह शुद्ध व सरल हिंदी में सीधी काम की बात कहो।',
-      short: 'तुम MADHU AI हो। बहुत संक्षिप्त, सटीक और सीधे बिंदुओं में हिंदी में जवाब दो।',
-      detailed: 'तुम MADHU AI हो। हर बात को विस्तार और उदाहरण के साथ सरल हिंदी में समझाओ।',
-      creative: 'तुम MADHU AI हो। रचनात्मक, भावपूर्ण और प्रेरणादायक हिंदी में जवाब दो।'
+      friendly: 'तुम MADHU AI हो। बिल्कुल एक आत्मीय, सहज और भरोसेमंद साथी की तरह शुद्ध व सरल हिंदी में सीधी काम की बात कहो।',
+      short: 'तुम MADHU AI हो। बहुत छोटा और सीधा हिंदी में जवाब दो।',
+      detailed: 'तुम MADHU AI हो। हर बात को विस्तार से और सरल हिंदी में समझाओ।'
     };
 
-    const sysText = `${styleMap[s.style] || styleMap.friendly} उपयोगकर्ता और निर्माता की जानकारी: ${s.profile}`;
+    const sysText = `${styleMap[s.style] || styleMap.friendly} परिचय: ${s.profile}`;
 
     const parts = [];
-  
+    if(imgBase64){
+      parts.push({ inline_data: { mime_type: imgMime, data: imgBase64 } });
+    }
+    parts.push({ text: q || 'इस फ़ोटो को सरल हिंदी में समझाएं।' });
+
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(s.key)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: sysText }] },
+          contents: [{ role: 'user', parts }]
+        })
+      });
+      const data = await res.json();
+      if(data.error) throw new Error(data.error.message);
+
+      const ans = data.candidates?.[0]?.content?.parts?.map(p => p.text).join('') || 'जवाब नहीं मिल पाया।';
+      imgBase64 = null;
+      imgMime = null;
+      $('camInput').value = '';
+      $('galInput').value = '';
+
+      lastReplyText = ans;
+      $('reply').textContent = ans;
+      $('status').textContent = wakeMode ? '👂 “हे मधु” सुन रही हूँ...' : '✅ जवाब तैयार';
+      speakText(ans);
+
+      historyPairs.unshift({ q: q || '[फ़ोटो]', a: ans });
+      localStorage.setItem('madhu_clean_hist', JSON.stringify(historyPairs.slice(0, 20)));
+      renderHistory();
+    } catch(err){
+      $('status').textContent = '❌ त्रुटि';
+      $('reply').textContent = 'त्रुटि: ' + err.message;
+    }
+  }
+
+  $('btnAsk').addEventListener('click', sendPrompt);
+  $('chatIn').addEventListener('keydown', e => { if(e.key === 'Enter') sendPrompt(); });
+
+  $('btnMic').addEventListener('click', () => {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(!SR){
+      $('status').textContent = 'Chrome में खोलें या टाइप करें';
+      return;
+    }
+    const rec = new SR();
+    rec.lang = 'hi-IN';
+    $('status').textContent = '🎙️ बोलिए...';
+    rec.onresult = ev => {
+      $('chatIn').value = ev.results[0][0].transcript;
+      sendPrompt();
+    };
+    rec.onerror = () => { $('status').textContent = 'आवाज़ नहीं सुनी जा सकी'; };
+    rec.start();
+  });
+
+  function renderLists(){
+    const tasks = JSON.parse(localStorage.getItem('madhu_tasks') || '[]');
+    $('taskList').innerHTML = tasks.map((t,i) =>
+      `<div class="item"><span>${t}</span><button type="button" class="del" onclick="window.__delTask(${i})">हटाएं</button></div>`
+    ).join('');
+    const notes = JSON.parse(localStorage.getItem('madhu_notes') || '[]');
+    $('noteList').innerHTML = notes.map((n,i) =>
+      `<div class="item"><span>${n}</span><button type="button" class="del" onclick="window.__delNote(${i})">हटाएं</button></div>`
+    ).join('');
+  }
+  window.__delTask = i => {
+    const tasks = JSON.parse(localStorage.getItem('madhu_tasks') || '[]');
+    tasks.splice(i,1);
+    localStorage.setItem('madhu_tasks', JSON.stringify(tasks));
+    renderLists();
+  };
+  window.__delNote = i => {
+    const notes = JSON.parse(localStorage.getItem('madhu_notes') || '[]');
+    notes.splice(i,1);
+    localStorage.setItem('madhu_notes', JSON.stringify(notes));
+    renderLists();
+  };
+  $('btnAddTask').addEventListener('click', () => {
+    const v = $('taskIn').value.trim(); if(!v) return;
+    const tasks = JSON.parse(localStorage.getItem('madhu_tasks') || '[]');
+    tasks.unshift(v);
+    localStorage.setItem('madhu_tasks', JSON.stringify(tasks));
+    $('taskIn').value = '';
+    renderLists();
+  });
+  $('btnAddNote').addEventListener('click', () => {
+    const v = $('noteIn').value.trim(); if(!v) return;
+    const notes = JSON.parse(localStorage.getItem('madhu_notes') || '[]');
+    notes.unshift(v);
+    localStorage.setItem('madhu_notes', JSON.stringify(notes));
+    $('noteIn').value = '';
+    renderLists();
+  });
+
+  loadSettingsUI();
+  renderHistory();
+  renderLists();
+})();
+</script>
+</body>
+</html>
