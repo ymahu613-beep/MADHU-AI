@@ -184,7 +184,7 @@ async function answer(t){
   $('statusTxt').textContent='MADHU सोच रही है...';
   $('reply').textContent='सोच रही हूँ... ⏳';
   try{
-    let res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,{
+    let res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({
@@ -228,3 +228,4 @@ if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator
 </script>
 </body>
 </html>
+
