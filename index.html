@@ -3,567 +3,412 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050814">
-<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#071712">
 <title>MADHU AI</title>
 <style>
 :root{
-  --bg:#050814;
-  --panel:rgba(15, 22, 45, 0.78);
-  --line:rgba(0, 242, 254, 0.24);
-  --text:#f5f7ff;
-  --muted:#9fb0db;
-  --cyan:#00f2fe;
-  --accent:#6c7cff;
-  --pink:#ff2a6d;
-  --gold:#ffd166;
+  --bg:#071712;
+  --panel:rgba(15, 31, 25, 0.88);
+  --line:rgba(245, 178, 56, 0.28);
+  --text:#f7f5ef;
+  --muted:#b7c9be;
+  --gold:#f5b238;
+  --emerald:#1fd18b;
+  --terracotta:#d9532f;
 }
 *{box-sizing:border-box}
 body{
   margin:0;
-  background:radial-gradient(circle at 50% 14%, #18285c 0%, #070b1a 56%, #03050c 100%);
+  background:radial-gradient(circle at 50% 12%, #1d3b2b 0%, #0b1f18 52%, #05110d 100%);
   color:var(--text);
   font-family:system-ui,-apple-system,sans-serif;
   min-height:100vh;
   overflow-x:hidden;
 }
-body::before{
-  content:"";
+.bg-grid{
   position:fixed;
   inset:0;
-  background-image:linear-gradient(rgba(0,242,254,0.035) 1px, transparent 1px),
-                   linear-gradient(90deg, rgba(0,242,254,0.035) 1px, transparent 1px);
-  background-size:34px 34px;
+  background-image:linear-gradient(rgba(245,178,56,0.04) 1px, transparent 1px),
+                   linear-gradient(90deg, rgba(31,209,139,0.04) 1px, transparent 1px);
+  background-size:36px 36px;
   pointer-events:none;
   z-index:0;
 }
 
-header{
+header, main{
   position:relative;
   z-index:2;
-  padding:16px 18px 6px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
   max-width:650px;
   margin:auto;
 }
-h1{margin:0;font-size:23px;letter-spacing:2px;text-shadow:0 0 16px rgba(0,242,254,0.35)}
-h1 span{color:var(--pink)}
-.badge{
-  font-size:11px;
-  background:rgba(0, 242, 254, 0.14);
-  border:1px solid rgba(0, 242, 254, 0.5);
-  padding:5px 12px;
-  border-radius:20px;
-  color:var(--cyan);
-  box-shadow:0 0 14px rgba(0,242,254,0.22);
-  cursor:pointer;
-  font-weight:600;
+header{
+  padding:16px 18px 8px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
 }
-.badge.off{
-  background:rgba(255,255,255,0.06);
-  border-color:rgba(255,255,255,0.22);
-  color:#c8d5f7;
-  box-shadow:none;
-}
+h1{margin:0;font-size:22px;letter-spacing:1.5px}
+h1 span{color:var(--gold)}
 .sub{color:var(--muted);font-size:11px}
 
-main{position:relative;z-index:2;max-width:650px;margin:auto;padding:10px 16px 95px}
+main{padding:8px 16px 96px}
 
-/* 3D Circle Avatar Stage */
 .stage{
-  position:relative;
   display:flex;
   flex-direction:column;
   align-items:center;
   padding:10px 0 14px;
 }
-.holo-ring{
-  position:relative;
-  width:206px;
-  height:206px;
-  border-radius:50%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:radial-gradient(circle, rgba(0,242,254,0.18) 20%, rgba(108,124,255,0.06) 65%, transparent 75%);
-  box-shadow:0 0 36px rgba(0,242,254,0.18);
-}
-.holo-ring::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  border-radius:50%;
-  border:2px dashed rgba(0, 242, 254, 0.65);
-  animation:spin 16s linear infinite;
-}
-.holo-ring::after{
-  content:"";
-  position:absolute;
-  inset:9px;
-  border-radius:50%;
-  border:2.5px solid transparent;
-  border-top-color:var(--cyan);
-  border-right-color:rgba(0,242,254,0.25);
-  border-bottom-color:var(--pink);
-  animation:spinRev 8s linear infinite;
-}
-@keyframes spin{100%{transform:rotate(360deg)}}
-@keyframes spinRev{100%{transform:rotate(-360deg)}}
-
-.avatar-box{
-  position:relative;
-  width:172px;
-  height:172px;
+.avatar-wrap{
+  width:154px;
+  height:154px;
   border-radius:50%;
   overflow:hidden;
-  border:3px solid var(--cyan);
-  box-shadow:0 0 28px rgba(0, 242, 254, 0.5), inset 0 0 18px rgba(0,0,0,0.55);
-  transition:all 0.3s ease;
+  border:3px solid var(--gold);
+  box-shadow:0 0 26px rgba(245,178,56,0.35);
+  background:#0f261e;
 }
-.avatar-img{
+.avatar-wrap img{
   width:100%;
   height:100%;
   object-fit:cover;
-  transform-origin:center 35%;
-  animation:idleFloat 4.5s ease-in-out infinite;
+  pointer-events:none;
 }
-@keyframes idleFloat{
-  0%,100%{transform:scale(1) translateY(0)}
-  50%{transform:scale(1.03) translateY(-2px)}
+.status{
+  color:var(--emerald);
+  font-size:13px;
+  margin:10px 0 12px;
+  font-weight:500;
+  text-align:center;
 }
-
-.speaking .holo-ring{
-  box-shadow:0 0 50px rgba(0,242,254,0.38), 0 0 70px rgba(255,42,109,0.28);
-  animation:ringPulse 0.9s ease-in-out infinite;
+.controls{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
 }
-.speaking .avatar-box{
-  border-color:var(--pink);
-  box-shadow:0 0 38px rgba(255, 42, 109, 0.8), 0 0 24px rgba(0, 242, 254, 0.55);
+.mic-btn{
+  width:62px;height:62px;border-radius:50%;border:none;
+  background:linear-gradient(135deg, #1fd18b, #d9532f);
+  color:#fff;font-size:26px;cursor:pointer;
 }
-.speaking .avatar-img{
-  animation:talkMotion 1.1s ease-in-out infinite;
+.small-btn{
+  padding:10px 14px;border-radius:14px;
+  border:1px solid var(--line);
+  background:#122920;color:#fff;font-size:12px;font-weight:600;cursor:pointer;
 }
-@keyframes ringPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
-@keyframes talkMotion{0%,100%{transform:scale(1.04) translateY(0)}50%{transform:scale(1.06) translateY(-2.5px)}}
-
-.wave-bars{
-  display:flex;align-items:center;justify-content:center;gap:4px;height:18px;margin-top:10px;
-}
-.wave-bars span{
-  width:4px;height:5px;background:var(--cyan);border-radius:4px;transition:0.2s;opacity:0.75;
-}
-.speaking .wave-bars span{
-  opacity:1;background:linear-gradient(to top, var(--cyan), var(--pink));
-  animation:wave 0.45s infinite alternate ease-in-out;
-}
-.speaking .wave-bars span:nth-child(2){animation-delay:0.1s}
-.speaking .wave-bars span:nth-child(3){animation-delay:0.2s}
-.speaking .wave-bars span:nth-child(4){animation-delay:0.05s}
-.speaking .wave-bars span:nth-child(5){animation-delay:0.25s}
-.speaking .wave-bars span:nth-child(6){animation-delay:0.15s}
-.speaking .wave-bars span:nth-child(7){animation-delay:0.3s}
-@keyframes wave{0%{height:5px}100%{height:18px}}
-
-.status{color:#8ff7c5;font-size:13px;margin:6px 0 10px;font-weight:500}
-
-.controls-row{display:flex;align-items:center;justify-content:center;gap:14px}
-.mic{
-  width:68px;height:68px;border-radius:50%;border:2px solid rgba(255,255,255,0.28);
-  background:linear-gradient(135deg, #00c6ff, #6c7cff, #ff2a6d);
-  color:#fff;font-size:28px;box-shadow:0 0 28px rgba(108,124,255,0.65);
-  cursor:pointer;transition:0.2s;
-}
-.mic:active{transform:scale(0.92)}
-.mic.listening{
-  background:linear-gradient(135deg, #ff2a6d, #ff8800);
-  box-shadow:0 0 36px rgba(255,42,109,0.95);
-  animation:pulseMic 1s infinite;
-}
-@keyframes pulseMic{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-
-.cam-btn{
-  padding:10px 14px;border-radius:16px;border:1px solid rgba(0,242,254,0.35);
-  background:rgba(18,28,58,0.88);color:#e4eeff;font-size:12px;font-weight:600;
-  cursor:pointer;display:flex;align-items:center;gap:6px;
-}
-.cam-btn:active{transform:scale(0.96);border-color:var(--cyan)}
 
 .card{
-  background:var(--panel);border:1px solid var(--line);border-radius:20px;
-  padding:15px;margin-bottom:13px;backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(0,0,0,0.35);
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:14px;
+  margin-bottom:12px;
 }
-h2{font-size:14px;margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;color:#d6e2ff;gap:6px;flex-wrap:wrap}
+h2{font-size:14px;margin:0 0 10px;color:#f7e7be}
 .row{display:flex;gap:8px}
 input{
-  flex:1;padding:11px 13px;border-radius:12px;border:1px solid rgba(108,124,255,0.35);
-  background:rgba(7, 11, 26, 0.85);color:#fff;font-size:14px;outline:none;
+  flex:1;padding:11px 12px;border-radius:11px;
+  border:1px solid rgba(245,178,56,0.3);
+  background:#071610;color:#fff;font-size:14px;
 }
-input:focus{border-color:var(--cyan);box-shadow:0 0 10px rgba(0,242,254,0.22)}
-button.btn{
-  padding:11px 15px;border-radius:12px;border:none;
-  background:linear-gradient(135deg, var(--accent), #4c5ce6);
-  color:#fff;font-weight:600;cursor:pointer;font-size:13px;
+button.primary{
+  padding:11px 15px;border-radius:11px;border:none;
+  background:var(--terracotta);color:#fff;font-weight:700;cursor:pointer;
 }
-button.btn.sec{background:rgba(31,42,77,0.85);color:#cdd8ff;border:1px solid rgba(255,255,255,0.1)}
-
-.img-preview-box{
-  margin-top:10px;padding:10px;border-radius:14px;
-  background:rgba(7,11,26,0.85);border:1px solid rgba(0,242,254,0.3);
+.reply{
+  line-height:1.68;font-size:14px;white-space:pre-wrap;color:#f7f5ef;
 }
-.img-preview-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.img-thumb{width:64px;height:64px;border-radius:10px;object-fit:cover;border:1px solid var(--cyan)}
-.mode-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.pill{
-  padding:6px 11px;border-radius:16px;font-size:11px;cursor:pointer;
-  background:rgba(26,38,74,0.85);color:#cfe0ff;border:1px solid rgba(108,124,255,0.3);
+.item{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:9px 11px;background:#071610;border-radius:10px;margin-top:8px;font-size:13px;
 }
-.pill.active{background:var(--cyan);color:#050814;font-weight:700;border-color:var(--cyan)}
-
-.recall-box{
-  margin-bottom:10px;padding:10px 12px;border-radius:12px;
-  background:rgba(255, 209, 102, 0.12);border:1px solid rgba(255, 209, 102, 0.45);
-  color:#ffe599;font-size:13px;line-height:1.45;
+.del{
+  background:#3a1818;color:#ff9aa2;border:none;
+  padding:5px 9px;border-radius:8px;cursor:pointer;font-size:12px;
 }
-
-.reply{line-height:1.72;font-size:15px;white-space:pre-wrap;color:#eef2ff}
-.item{display:flex;justify-content:space-between;align-items:center;padding:9px 11px;background:rgba(7,11,26,0.75);border-radius:11px;margin-top:8px;font-size:14px;border:1px solid rgba(255,255,255,0.06)}
-.del{background:#2d1a28;color:#ff849c;border:none;padding:5px 9px;border-radius:8px;cursor:pointer;font-size:12px}
-
-.hist-card{
-  background:rgba(7,11,26,0.82);border:1px solid rgba(108,124,255,0.25);
-  border-radius:14px;padding:12px;margin-top:10px;cursor:pointer;transition:0.2s;
-}
-.hist-card:active{border-color:var(--cyan)}
-.hist-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
-.hist-time{font-size:11px;color:#9fb0db}
-.hist-body{display:flex;gap:10px;align-items:flex-start}
-.hist-img{width:54px;height:54px;border-radius:8px;object-fit:cover;border:1px solid rgba(0,242,254,0.4);flex-shrink:0}
-.hist-q{font-size:13px;font-weight:600;color:#e6eeff;margin-bottom:4px}
-.hist-a{font-size:12px;color:#b6c6f0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
 nav{
-  position:fixed;bottom:0;left:0;right:0;background:rgba(7,11,26,0.95);
-  border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 0;
-  backdrop-filter:blur(12px);z-index:10;
+  position:fixed;bottom:0;left:0;right:0;
+  background:#06140f;
+  border-top:1px solid var(--line);
+  display:flex;justify-content:space-around;padding:9px 0;
+  z-index:20;
 }
-nav button{background:none;border:none;color:var(--muted);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
-nav button.active{color:var(--cyan);font-weight:700}
-.hidden{display:none}
-.src-tag{display:inline-block;margin-top:8px;font-size:11px;color:var(--cyan);background:rgba(0,242,254,0.12);border:1px solid rgba(0,242,254,0.3);padding:3px 10px;border-radius:10px}
+nav button{
+  background:none;border:none;color:var(--muted);
+  font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;
+  cursor:pointer;padding:4px 8px;
+}
+nav button.active{color:var(--gold);font-weight:700}
+.hidden{display:none !important}
 </style>
 </head>
 <body>
+<div class="bg-grid"></div>
 
 <header>
   <div>
     <h1>MADHU <span>AI</span></h1>
-    <div class="sub">3D Voice, Search, Vision & Smart History</div>
+    <div class="sub">Bastar Theme • Clean & Fast</div>
   </div>
-  <div class="badge off" id="searchToggle" onclick="toggleSearchMode()">🔍 Search: OFF</div>
 </header>
 
 <main>
-  <!-- ASSISTANT TAB -->
   <section id="tab-home">
-    <div class="stage" id="stage">
-      <div class="holo-ring">
-        <div class="avatar-box">
-          <img id="avatar" class="avatar-img" src="madhu-avatar.png" alt="MADHU AI">
-        </div>
+    <div class="stage">
+      <div class="avatar-wrap">
+        <img src="madhu-avatar.png" alt="MADHU AI" onerror="this.style.display='none'">
       </div>
-
-      <div class="wave-bars">
-        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <div class="status" id="status">तैयार हूँ — नीचे लिखें या माइक दबाएं</div>
+      <div class="controls">
+        <button type="button" class="small-btn" id="btnCam">📷 कैमरा</button>
+        <button type="button" class="mic-btn" id="btnMic">🎙️</button>
+        <button type="button" class="small-btn" id="btnGal">🖼️ गैलरी</button>
       </div>
-
-      <div class="status" id="status">नमस्ते! माइक, कैमरा, गैलरी या सर्च का उपयोग करें</div>
-
-      <div class="controls-row">
-        <button class="cam-btn" onclick="$('camInput').click()">📷 कैमरा</button>
-        <button class="mic" id="micBtn" onclick="toggleVoice()">🎙️</button>
-        <button class="cam-btn" onclick="$('galInput').click()">🖼️ गैलरी</button>
-      </div>
-
-      <input id="camInput" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleImageFile(event)">
-      <input id="galInput" type="file" accept="image/*" class="hidden" onchange="handleImageFile(event)">
+      <input id="camInput" type="file" accept="image/*" capture="environment" class="hidden">
+      <input id="galInput" type="file" accept="image/*" class="hidden">
     </div>
 
     <div class="card">
       <div class="row">
-        <input id="chatIn" placeholder="सर्च करें, सवाल लिखें या फ़ोटो के बारे में पूछें..." onkeydown="if(event.key==='Enter')sendChat()">
-        <button class="btn" onclick="sendChat()">🔍 पूछें</button>
-      </div>
-
-      <div class="img-preview-box hidden" id="imgPreviewBox">
-        <div class="img-preview-top">
-          <div style="display:flex;align-items:center;gap:10px">
-            <img id="imgThumb" class="img-thumb" alt="Preview">
-            <div>
-              <div style="font-size:12px;font-weight:600;color:#d6e2ff" id="imgName">फ़ोटो तैयार</div>
-              <div style="font-size:11px;color:#9fb0db">मोड चुनें या 'पूछें' दबाएं</div>
-            </div>
-          </div>
-          <button class="del" onclick="clearSelectedImage()">✕ हटाएं</button>
-        </div>
-        <div class="mode-pills">
-          <div class="pill active" id="mode-auto" onclick="setPhotoMode('auto')">✨ अपने आप समझें</div>
-          <div class="pill" id="mode-maths" onclick="setPhotoMode('maths')">🧮 गणित स्टेप-बाय-स्टेप हल</div>
-          <div class="pill" id="mode-book" onclick="setPhotoMode('book')">📖 पुस्तक सरल रूप में समझाएं</div>
-        </div>
+        <input id="chatIn" type="text" placeholder="यहाँ लिखें (जैसे Hii)..." autocomplete="off">
+        <button type="button" class="primary" id="btnAsk">पूछें</button>
       </div>
     </div>
 
     <div class="card">
-      <h2>
-        <span>💬 MADHU का जवाब</span>
-        <div>
-          <button class="btn sec" style="padding:5px 9px;font-size:11px" onclick="saveReplyToNotes()">📝 नोट्स</button>
-          <button class="btn sec" style="padding:5px 9px;font-size:11px" onclick="replaySpeak()">🔊 सुनें</button>
-          <button class="btn sec" style="padding:5px 9px;font-size:11px" onclick="stopSpeak()">🔇 चुप</button>
-          <button class="btn sec" style="padding:5px 9px;font-size:11px" onclick="clearCurrentView()">🗑️</button>
-        </div>
-      </h2>
-      <div class="recall-box hidden" id="recallBox"></div>
-      <div class="reply" id="reply">नमस्ते! आप किसी गणित के सवाल या पुस्तक के पन्ने की फ़ोटो लेकर/अपलोड करके मुझसे हल या सरल व्याख्या पूछ सकते हैं।</div>
-      <div id="searchBadge"></div>
+      <h2>💬 जवाब</h2>
+      <div class="reply" id="reply">नमस्ते! सेटिंग में अपनी Gemini API Key सेव करके यहाँ सवाल पूछें।</div>
     </div>
   </section>
 
-  <!-- HISTORY TAB -->
   <section id="tab-history" class="hidden">
     <div class="card">
-      <h2>
-        <span>🕒 सवाल और फ़ोटो हिस्ट्री</span>
-        <button class="del" onclick="clearAllHistory()">सब मिटाएं</button>
-      </h2>
-      <div class="sub">पहले पूछे गए सवालों या ली गई फ़ोटो पर टैप करके दोबारा देखें।</div>
-      <div id="historyList"></div>
+      <h2>🕒 पिछली बातचीत</h2>
+      <div id="histList" class="reply">अभी कोई बातचीत सेव नहीं है।</div>
     </div>
   </section>
 
-  <!-- TASKS TAB -->
   <section id="tab-tasks" class="hidden">
     <div class="card">
-      <h2>✅ आज के काम (Tasks)</h2>
+      <h2>✅ काम (Tasks)</h2>
       <div class="row">
-        <input id="taskIn" placeholder="नया काम लिखें..." onkeydown="if(event.key==='Enter')addTask()">
-        <button class="btn" onclick="addTask()">जोड़ें</button>
+        <input id="taskIn" type="text" placeholder="नया काम लिखें...">
+        <button type="button" class="primary" id="btnAddTask">जोड़ें</button>
       </div>
       <div id="taskList"></div>
     </div>
   </section>
 
-  <!-- NOTES TAB -->
   <section id="tab-notes" class="hidden">
     <div class="card">
-      <h2>📝 मेरे नोट्स (Notes)</h2>
+      <h2>📝 नोट्स (Notes)</h2>
       <div class="row">
-        <input id="noteIn" placeholder="कोई भी नोट लिखें..." onkeydown="if(event.key==='Enter')addNote()">
-        <button class="btn" onclick="addNote()">सेव</button>
+        <input id="noteIn" type="text" placeholder="नोट लिखें...">
+        <button type="button" class="primary" id="btnAddNote">सेव</button>
       </div>
       <div id="noteList"></div>
     </div>
   </section>
 
-  <!-- SETTINGS TAB -->
   <section id="tab-settings" class="hidden">
     <div class="card">
-      <h2>⚙️ AI सेटिंग (Gemini API Key)</h2>
+      <h2>⚙️ Gemini API Key</h2>
       <div class="row">
-        <input id="apiKeyInput" type="password" placeholder="AIzaSy... अपनी API Key पेस्ट करें">
-        <button class="btn" onclick="saveKey()">सेव</button>
+        <input id="apiKeyInput" type="password" placeholder="AIzaSy... अपनी API Key डालें">
+        <button type="button" class="primary" id="btnSaveKey">सेव</button>
       </div>
-      <div class="sub" style="margin-top:8px" id="keyStatus">अपनी Gemini API Key यहाँ सुरक्षित रूप से सेव करें।</div>
+      <div class="sub" id="keyStatus" style="margin-top:8px">यहाँ API Key सेव करें।</div>
     </div>
   </section>
 </main>
 
 <nav>
-  <button class="active" id="nav-home" onclick="showTab('home')">🛸<span>Assistant</span></button>
-  <button id="nav-history" onclick="showTab('history')">🕒<span>History</span></button>
-  <button id="nav-tasks" onclick="showTab('tasks')">✅<span>Tasks</span></button>
-  <button id="nav-notes" onclick="showTab('notes')">📝<span>Notes</span></button>
-  <button id="nav-settings" onclick="showTab('settings')">⚙️<span>Settings</span></button>
+  <button type="button" class="active" data-tab="home">🏠<span>Assistant</span></button>
+  <button type="button" data-tab="history">🕒<span>History</span></button>
+  <button type="button" data-tab="tasks">✅<span>Tasks</span></button>
+  <button type="button" data-tab="notes">📝<span>Notes</span></button>
+  <button type="button" data-tab="settings">⚙️<span>Settings</span></button>
 </nav>
 
 <script>
-const $ = id => document.getElementById(id);
-let chatHistory = [];
-let lastReplyText = "";
-let searchEnabled = false;
-let selectedImageBase64 = null;
-let selectedImageMime = null;
-let selectedImageThumb = null;
-let photoMode = 'auto';
+(function(){
+  const $ = id => document.getElementById(id);
+  let historyPairs = [];
+  let imgBase64 = null;
+  let imgMime = null;
 
-function toggleSearchMode(){
-  searchEnabled = !searchEnabled;
-  const btn = $('searchToggle');
-  if(searchEnabled){
-    btn.textContent = '🔍 Search: ON';
-    btn.classList.remove('off');
-  } else {
-    btn.textContent = '🔍 Search: OFF';
-    btn.classList.add('off');
+  function showTab(tab){
+    ['home','history','tasks','notes','settings'].forEach(t => {
+      const sec = $('tab-' + t);
+      if(sec) sec.classList.toggle('hidden', t !== tab);
+    });
+    document.querySelectorAll('nav button').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === tab);
+    });
   }
-}
 
-function showTab(t){
-  ['home','history','tasks','notes','settings'].forEach(x=>{
-    $('tab-'+x).classList.toggle('hidden', x!==t);
-    $('nav-'+x).classList.toggle('active', x===t);
+  document.querySelectorAll('nav button').forEach(btn => {
+    btn.addEventListener('click', () => showTab(btn.dataset.tab));
   });
-  if(t === 'history') renderHistory();
-}
 
-function loadKey(){
-  const k = localStorage.getItem('madhu_gemini_key') || '';
-  if(k){
-    $('apiKeyInput').value = k;
-    $('keyStatus').textContent = '✅ API Key सेव है।';
-    $('keyStatus').style.color = '#8ff7c5';
-  }
-}
-function saveKey(){
-  const k = $('apiKeyInput').value.trim();
-  if(!k) return alert('कृपया अपनी Gemini API Key डालें');
-  localStorage.setItem('madhu_gemini_key', k);
-  $('keyStatus').textContent = '✅ API Key सफलतापूर्वक सेव हो गई!';
-  $('keyStatus').style.color = '#8ff7c5';
-  speak('आपकी एपीआई की सेव हो गई है।');
-}
-
-function setPhotoMode(mode){
-  photoMode = mode;
-  ['auto','maths','book'].forEach(m => $('mode-'+m).classList.toggle('active', m===mode));
-}
-
-function clearSelectedImage(){
-  selectedImageBase64 = null;
-  selectedImageMime = null;
-  selectedImageThumb = null;
-  $('camInput').value = '';
-  $('galInput').value = '';
-  $('imgPreviewBox').classList.add('hidden');
-}
-
-function handleImageFile(event){
-  const file = event.target.files?.[0];
-  if(!file) return;
-  if(!file.type.startsWith('image/')){
-    alert('कृपया केवल सही इमेज फ़ाइल चुनें।');
-    clearSelectedImage();
-    return;
+  function loadKey(){
+    const k = localStorage.getItem('madhu_gemini_key') || '';
+    if(k){
+      $('apiKeyInput').value = k;
+      $('keyStatus').textContent = '✅ API Key सेव है।';
+    }
   }
 
-  const reader = new FileReader();
-  reader.onload = e => {
-    const img = new Image();
-    img.onload = () => {
-      const canvas = document.createElement('canvas');
-      const maxDim = 1024;
-      let w = img.width, h = img.height;
-      if(w > maxDim || h > maxDim){
-        if(w > h){ h = Math.round(h * maxDim / w); w = maxDim; }
-        else { w = Math.round(w * maxDim / h); h = maxDim; }
+  $('btnSaveKey').addEventListener('click', () => {
+    const k = $('apiKeyInput').value.trim();
+    if(!k){
+      $('keyStatus').textContent = '⚠️ कृपया पहले API Key पेस्ट करें।';
+      return;
+    }
+    localStorage.setItem('madhu_gemini_key', k);
+    $('keyStatus').textContent = '✅ API Key सेव हो गई!';
+  });
+
+  $('btnCam').addEventListener('click', () => $('camInput').click());
+  $('btnGal').addEventListener('click', () => $('galInput').click());
+
+  function onFilePick(e){
+    const f = e.target.files && e.target.files[0];
+    if(!f) return;
+    const r = new FileReader();
+    r.onload = ev => {
+      const parts = String(ev.target.result || '').split(',');
+      if(parts.length === 2){
+        imgMime = f.type || 'image/jpeg';
+        imgBase64 = parts[1];
+        $('status').textContent = '📷 फ़ोटो जुड़ गई — अब "पूछें" दबाएं';
       }
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0, w, h);
-
-      const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
-      selectedImageBase64 = dataUrl.split(',')[1];
-      selectedImageMime = 'image/jpeg';
-
-      // Small thumbnail for history storage
-      const tCanvas = document.createElement('canvas');
-      tCanvas.width = 90;
-      tCanvas.height = 90;
-      tCanvas.getContext('2d').drawImage(img, 0, 0, 90, 90);
-      selectedImageThumb = tCanvas.toDataURL('image/jpeg', 0.65);
-
-      $('imgThumb').src = dataUrl;
-      $('imgName').textContent = file.name || 'चयनित फ़ोटो';
-      $('imgPreviewBox').classList.remove('hidden');
-      $('status').textContent = '📷 फ़ोटो तैयार है — पूछें दबाएं';
     };
-    img.src = e.target.result;
+    r.readAsDataURL(f);
+  }
+  $('camInput').addEventListener('change', onFilePick);
+  $('galInput').addEventListener('change', onFilePick);
+
+  async function sendPrompt(){
+    const q = $('chatIn').value.trim();
+    if(!q && !imgBase64) return;
+    const key = localStorage.getItem('madhu_gemini_key') || '';
+    if(!key){
+      $('reply').textContent = '⚠️ पहले नीचे "Settings" टैब में जाकर अपनी Gemini API Key सेव करें।';
+      return;
+    }
+
+    $('chatIn').value = '';
+    $('status').textContent = '⏳ जवाब आ रहा है...';
+    $('reply').textContent = 'प्रतीक्षा करें...';
+
+    const parts = [];
+    if(imgBase64){
+      parts.push({ inline_data: { mime_type: imgMime, data: imgBase64 } });
+    }
+    parts.push({ text: q || 'इस फ़ोटो को सरल भाषा में समझाएं।' });
+
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(key)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: 'तुम MADHU AI हो। शुद्ध, स्पष्ट और सरल हिंदी में जवाब दो।' }] },
+          contents: [{ role: 'user', parts }]
+        })
+      });
+      const data = await res.json();
+      if(data.error) throw new Error(data.error.message);
+
+      const ans = data.candidates?.[0]?.content?.parts?.map(p => p.text).join('') || 'जवाब नहीं मिल पाया।';
+      imgBase64 = null;
+      imgMime = null;
+      $('camInput').value = '';
+      $('galInput').value = '';
+
+      $('reply').textContent = ans;
+      $('status').textContent = '✅ जवाब तैयार';
+
+      historyPairs.unshift({ q: q || '[फ़ोटो]', a: ans });
+      $('histList').innerHTML = historyPairs.slice(0, 10).map(h =>
+        `<div class="item"><div><b>आप:</b> ${h.q}<br><b>मधु:</b> ${h.a.slice(0, 140)}</div></div>`
+      ).join('');
+    } catch(err){
+      $('status').textContent = '❌ त्रुटि';
+      $('reply').textContent = 'त्रुटि: ' + err.message;
+    }
+  }
+
+  $('btnAsk').addEventListener('click', sendPrompt);
+  $('chatIn').addEventListener('keydown', e => { if(e.key === 'Enter') sendPrompt(); });
+
+  $('btnMic').addEventListener('click', () => {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(!SR){
+      $('status').textContent = 'इस ब्राउज़र में माइक उपलब्ध नहीं है, कृपया टाइप करें।';
+      return;
+    }
+    const rec = new SR();
+    rec.lang = 'hi-IN';
+    $('status').textContent = '🎙️ बोलिए...';
+    rec.onresult = ev => {
+      $('chatIn').value = ev.results[0][0].transcript;
+      sendPrompt();
+    };
+    rec.onerror = () => { $('status').textContent = 'आवाज़ नहीं सुनी जा सकी'; };
+    rec.start();
+  });
+
+  function renderLists(){
+    const tasks = JSON.parse(localStorage.getItem('madhu_tasks') || '[]');
+    $('taskList').innerHTML = tasks.map((t,i) =>
+      `<div class="item"><span>${t}</span><button type="button" class="del" onclick="window.__delTask(${i})">हटाएं</button></div>`
+    ).join('');
+    const notes = JSON.parse(localStorage.getItem('madhu_notes') || '[]');
+    $('noteList').innerHTML = notes.map((n,i) =>
+      `<div class="item"><span>${n}</span><button type="button" class="del" onclick="window.__delNote(${i})">हटाएं</button></div>`
+    ).join('');
+  }
+  window.__delTask = i => {
+    const tasks = JSON.parse(localStorage.getItem('madhu_tasks') || '[]');
+    tasks.splice(i,1);
+    localStorage.setItem('madhu_tasks', JSON.stringify(tasks));
+    renderLists();
   };
-  reader.readAsDataURL(file);
-}
+  window.__delNote = i => {
+    const notes = JSON.parse(localStorage.getItem('madhu_notes') || '[]');
+    notes.splice(i,1);
+    localStorage.setItem('madhu_notes', JSON.stringify(notes));
+    renderLists();
+  };
+  $('btnAddTask').addEventListener('click', () => {
+    const v = $('taskIn').value.trim(); if(!v) return;
+    const tasks = JSON.parse(localStorage.getItem('madhu_tasks') || '[]');
+    tasks.unshift(v);
+    localStorage.setItem('madhu_tasks', JSON.stringify(tasks));
+    $('taskIn').value = '';
+    renderLists();
+  });
+  $('btnAddNote').addEventListener('click', () => {
+    const v = $('noteIn').value.trim(); if(!v) return;
+    const notes = JSON.parse(localStorage.getItem('madhu_notes') || '[]');
+    notes.unshift(v);
+    localStorage.setItem('madhu_notes', JSON.stringify(notes));
+    $('noteIn').value = '';
+    renderLists();
+  });
 
-// History & Smart Recall
-function getSavedHistory(){
-  try { return JSON.parse(localStorage.getItem('madhu_qa_history') || '[]'); }
-  catch { return []; }
-}
+  loadKey();
+  renderLists();
+})();
+</script>
+</body>
+</html>
 
-function saveToHistory(entry){
-  const list = getSavedHistory();
-  list.unshift(entry);
-  localStorage.setItem('madhu_qa_history', JSON.stringify(list.slice(0, 40)));
-}
 
-function findPreviousMatch(query){
-  if(!query || query.trim().length < 3) return null;
-  const qWords = query.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, '').split(/\s+/).filter(w => w.length > 2);
-  if(!qWords.length) return null;
 
-  const list = getSavedHistory();
-  for(const item of list){
-    if(!item.question) continue;
-    const prevQ = item.question.toLowerCase();
-    if(prevQ === query.trim().toLowerCase()) return item;
-    let matches = 0;
-    for(const w of qWords){
-      if(prevQ.includes(w)) matches++;
-    }
-    if(matches >= Math.min(2, qWords.length)){
-      return item;
-    }
-  }
-  return null;
-}
-
-function renderHistory(){
-  const list = getSavedHistory();
-  if(!list.length){
-    $('historyList').innerHTML = '<div class="sub" style="margin-top:12px">अभी कोई सवाल या फ़ोटो हिस्ट्री सेव नहीं है।</div>';
-    return;
-  }
-  $('historyList').innerHTML = list.map((item, idx) => `
-    <div class="hist-card" onclick="openHistoryItem(${idx})">
-      <div class="hist-head">
-        <span class="hist-time">🕒 ${item.time \vert{}\vert{} ''}${item.modeLabel ? '• ' + item.modeLabel : ''}</span>
-        <button class="del" onclick="event.stopPropagation();deleteHistoryItem(${idx})">हटाएं</button>
-      </div>
-      <div class="hist-body">
-        ${item.thumb ? `<img src="${item.thumb}" class="hist-img" alt="Photo">` : ''}
-        <div>
-          <div class="hist-q">${escapeHtml(item.question || '[फ़ोटो]')}</div>
-          <div class="hist-a">${escapeHtml(item.answer || '')}</div>
-        </div>
-      </div>
-    </div>
-  `).join('');
-}
-
-function openHistoryItem(idx){
-  const list = getSavedHistory();
-  const item = list[idx];
-  if(!item) return;
-  showTab('home');
-  $('recallBox').classList.add('hidden');
-  $('reply').textContent = item.answer;
-  $('status').textContent = '🕒 हिस्ट्री से खोला गया: ' + (item.question || 'फ़ोटो');
-  lastReplyText = item.answer;
-}
-
-function deleteHistoryItem(idx){
-  const list = getSavedHistory
 
     
 
