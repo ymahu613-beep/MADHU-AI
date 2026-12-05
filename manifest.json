@@ -1,0 +1,9 @@
+{
+  "name": "MADHU AI Assistant",
+  "short_name": "MADHU AI",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080b18",
+  "theme_color": "#090b18",
+  "icons": []
+}

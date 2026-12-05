@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b18"><link rel="manifest" href="manifest.json">
+<title>MADHU AI</title>
+<style>
+:root{--bg:#080b18;--panel:#12182b;--line:#26365d;--blue:#35baff;--red:#ff315b;--txt:#f5f7ff;--muted:#aeb9d4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 10%,#17264b,#080b18 55%);color:var(--txt);font-family:system-ui,-apple-system,sans-serif}
+header{padding:20px 18px 10px;display:flex;align-items:center;justify-content:space-between}h1{margin:0;font-size:25px;letter-spacing:2px}h1 span{color:#ff4268}.sub{color:var(--muted);font-size:12px}
+main{max-width:650px;margin:auto;padding:10px 16px 100px}.hero{text-align:center;padding:12px 0 18px}
+.avatar{width:190px;height:190px;border-radius:50%;object-fit:cover;border:3px solid #47baff;box-shadow:0 0 22px #1c9cff88,0 0 50px #ff315b44}
+.status{color:#7ee5ad;font-size:12px;margin:10px}.card{background:#11182bdf;border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 8px 24px #0005}
+h2{font-size:17px;margin:0 0 12px}.mic{width:82px;height:82px;border-radius:50%;border:0;color:white;font-size:30px;background:linear-gradient(140deg,#168dff,#743bff 60%,#ff315b);box-shadow:0 0 28px #328fff88}
+.mic:active{transform:scale(.96)}.hint{font-size:12px;color:var(--muted);margin-top:9px}
+#heard,#reply{font-size:14px;line-height:1.5;white-space:pre-wrap}.row{display:flex;gap:8px}input,textarea{width:100%;background:#080e20;border:1px solid #31436e;border-radius:12px;color:white;padding:12px;font:inherit}button.action{border:0;border-radius:12px;background:#176bc1;color:white;padding:11px 14px;font-weight:700;white-space:nowrap}
+.item{padding:10px;border-bottom:1px solid #273451;display:flex;justify-content:space-between;gap:10px}.item:last-child{border:0}.item small{color:var(--muted)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#090d1cf2;border-top:1px solid #26365d;display:flex;justify-content:space-around;padding:12px 4px calc(12px + env(safe-area-inset-bottom));font-size:12px;color:#b8c7e8}
+nav a{color:inherit;text-decoration:none;text-align:center}.warn{font-size:11px;color:#f8c97b;line-height:1.5}
+</style></head>
+<body>
+<header><div><h1>MADHU <span>AI</span></h1><div class="sub">आपकी स्मार्ट हिंदी सहायक</div></div><div>● <span style="color:#7ee5ad">READY</span></div></header>
+<main>
+<section class="hero">
+<img class="avatar" src="madhu-avatar.png" alt="MADHU AI avatar">
+<div style="font-size:20px;font-weight:700;margin-top:10px">नमस्ते! मैं MADHU हूँ ❤️</div>
+<div class="status">आपकी आवाज़ सुनने के लिए तैयार</div>
+<button class="mic" id="listen" aria-label="बोलें">🎙️</button>
+<div class="hint">माइक दबाएँ और बोलें — जैसे “नोट बनाओ” या “आज का काम”</div>
+</section>
+<section class="card"><h2>आपने कहा</h2><div id="heard">अभी कोई आवाज़ रिकॉर्ड नहीं हुई।</div></section>
+<section class="card"><h2>MADHU का जवाब</h2><div id="reply">मैं आपकी Notes और Tasks संभाल सकती हूँ। AI से खुले सवालों के जवाब देने के लिए सुरक्षित ऑनलाइन AI कनेक्शन अलग से जोड़ना होगा।</div></section>
+<section class="card"><h2>📝 नया नोट</h2><div class="row"><input id="noteInput" placeholder="अपना नोट लिखें"><button class="action" id="addNote">सेव</button></div><div id="notes"></div></section>
+<section class="card"><h2>✅ आज के काम</h2><div class="row"><input id="taskInput" placeholder="नया काम लिखें"><button class="action" id="addTask">जोड़ें</button></div><div id="tasks"></div></section>
+<section class="card"><h2>🎬 MADHURI FILM 750</h2><div class="sub">वीडियो आइडिया, शूटिंग नोट्स, गाने के क्रेडिट और प्रोडक्शन टास्क यहाँ लिखकर सुरक्षित रखें।</div></section>
+<section class="card warn">यह शुरुआती फोन-फ्रेंडली प्रोटोटाइप है। Notes और Tasks इसी ब्राउज़र में सेव होते हैं। वॉइस पहचान Chrome/डिवाइस सपोर्ट और माइक्रोफोन अनुमति पर निर्भर है। अभी यह पूरा Gemini-जुड़ा AI नहीं है; API key को इस ऐप में सीधे डालना सुरक्षित नहीं होगा।</section>
+</main>
+<nav><a href="#">⌂<br>Home</a><a href="#tasks">✓<br>Tasks</a><a href="#notes">▤<br>Notes</a><a href="#reply">◉<br>Assistant</a></nav>
+<script>
+const $=id=>document.getElementById(id);
+const load=k=>JSON.parse(localStorage.getItem('madhu_'+k)||'[]');
+const save=(k,v)=>localStorage.setItem('madhu_'+k,JSON.stringify(v));
+function render(k){const el=$(k);el.innerHTML='';load(k).forEach((v,i)=>{let d=document.createElement('div');d.className='item';let s=document.createElement('span');s.textContent=v;let b=document.createElement('button');b.className='action';b.textContent='हटाएँ';b.onclick=()=>{let a=load(k);a.splice(i,1);save(k,a);render(k)};d.append(s,b);el.append(d)})}
+function add(k,input){let v=$(input).value.trim();if(!v)return;let a=load(k);a.unshift(v);save(k,a);$(input).value='';render(k)}
+$('addNote').onclick=()=>add('notes','noteInput');$('addTask').onclick=()=>add('tasks','taskInput');render('notes');render('tasks');
+function speak(t){$('reply').textContent=t;if(!('speechSynthesis'in window))return; speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';u.rate=.94;let vs=speechSynthesis.getVoices();let v=vs.find(x=>x.lang==='hi-IN'&&/female|woman/i.test(x.name))||vs.find(x=>x.lang==='hi-IN');if(v)u.voice=v;speechSynthesis.speak(u)}
+function answer(t){let s=t.toLowerCase();if(s.includes('नोट')){speak('नोट लिखने के लिए नीचे नया नोट वाले बॉक्स में लिखें और सेव दबाएँ।')}else if(s.includes('काम')||s.includes('टास्क')){speak('आज के काम वाले बॉक्स में अपना काम लिखकर जोड़ें।')}else if(s.includes('नमस्ते')||s.includes('हेलो')){speak('नमस्ते! मैं MADHU हूँ। बताइए, आज क्या काम करना है?')}else if(s.includes('माधुरी')||s.includes('वीडियो')||s.includes('गाना')){speak('MADHURI FILM 750 के लिए अपना आइडिया या शूटिंग नोट्स नीचे नोट में सेव कर सकते हैं।')}else{speak('आपकी बात मैंने सुनी। इस शुरुआती संस्करण में मैं नोट्स और काम संभाल सकती हूँ। सामान्य सवालों के AI जवाब के लिए ऑनलाइन AI सेवा जोड़नी होगी।')}}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+$('listen').onclick=()=>{if(!SR){speak('इस ब्राउज़र में आवाज़ पहचान उपलब्ध नहीं है। Chrome में खोलकर माइक्रोफोन अनुमति दें।');return}let r=new SR();r.lang='hi-IN';r.interimResults=false;r.maxAlternatives=1;r.onstart=()=>$('heard').textContent='सुन रही हूँ…';r.onresult=e=>{let t=e.results[0][0].transcript;$('heard').textContent=t;answer(t)};r.onerror=e=>speak('माइक्रोफोन या आवाज़ पहचान में समस्या आई। अनुमति जाँचें।');r.start()};
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+</script></body></html>
