@@ -26,7 +26,6 @@ body{
   overflow-x:hidden;
 }
 
-/* बस्तर संस्कृति बैकग्राउंड लेयर (pointer-events:none ताकि टच न रुके) */
 .bastar-bg{
   position:fixed;
   inset:0;
@@ -205,16 +204,12 @@ nav button.active{color:var(--gold);font-weight:700}
 </head>
 <body>
 
-<!-- बस्तर संस्कृति बैकग्राउंड -->
 <div class="bastar-bg">
-  <!-- यदि आप अपनी फ़ोटो bastar-bg.png नाम से रिपॉजिटरी में डालेंगे तो वह यहाँ दिखेगी -->
   <img src="bastar-bg.png" alt="" class="bastar-bg-img" onerror="this.style.display='none'">
-  <!-- साथ ही अंतर्निहित बस्तर सुनहरा प्रतीक -->
   <svg class="bastar-emblem" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
     <circle cx="200" cy="200" r="186" stroke="#f5b942" stroke-width="5"/>
     <circle cx="200" cy="200" r="174" stroke="#f5b942" stroke-width="1.5" stroke-dasharray="4 4"/>
     <circle cx="200" cy="200" r="164" stroke="#f5b942" stroke-width="2.5"/>
-    <!-- बस्तर पंख मुकुट व लोक ज्यामितीय आकृति -->
     <path d="M200 62 C185 95, 178 122, 182 146 M200 56 C200 92, 200 120, 200 146 M200 62 C215 95, 222 122, 218 146" stroke="#f5b942" stroke-width="3" stroke-linecap="round"/>
     <path d="M168 82 C164 108, 168 128, 176 146 M232 82 C236 108, 232 128, 224 146" stroke="#f5b942" stroke-width="2.5" stroke-linecap="round"/>
     <rect x="172" y="146" width="56" height="12" rx="4" stroke="#f5b942" stroke-width="2"/>
@@ -238,7 +233,7 @@ nav button.active{color:var(--gold);font-weight:700}
       <div class="avatar-wrap">
         <img src="madhu-avatar.png" alt="MADHU AI" onerror="this.style.display='none'">
       </div>
-      <div class="status" id="status">तैयार हूँ — “Hey Madhu” बोलें या माइक दबाएं</div>
+      <div class="status" id="status">तैयार हूँ — “Hey Madhu” चालू करें या माइक दबाएं</div>
       <div class="controls">
         <button type="button" class="small-btn" id="btnCam">📷 कैमरा</button>
         <button type="button" class="mic-btn" id="btnMic">🎙️</button>
@@ -279,7 +274,7 @@ nav button.active{color:var(--gold);font-weight:700}
 
     <div class="card">
       <div class="row">
-        <input id="chatIn" type="text" placeholder="यहाँ लिखें या बोलकर पूछें..." autocomplete="off">
+        <input id="chatIn" type="text" placeholder="यहाँ लिखें (जैसे Hii) या बोलें..." autocomplete="off">
         <button type="button" class="primary" id="btnAsk">पूछें</button>
       </div>
     </div>
@@ -360,7 +355,7 @@ nav button.active{color:var(--gold);font-weight:700}
 
 <nav>
   <button type="button" class="active" data-tab="home">🏠<span>Assistant</span></button>
-  <button type="button" data-tab="history">🕒<span>History</span></button>
+  <button type="button" class="active" data-tab="history">🕒<span>History</span></button>
   <button type="button" data-tab="tasks">✅<span>Tasks</span></button>
   <button type="button" data-tab="notes">📝<span>Notes</span></button>
   <button type="button" data-tab="settings">⚙️<span>Settings</span></button>
@@ -427,7 +422,7 @@ nav button.active{color:var(--gold);font-weight:700}
       if(hiVoice) utter.voice = hiVoice;
       utter.onstart = () => { $('status').textContent = '🔊 बोल रही हूँ...'; };
       utter.onend = () => {
-        $('status').textContent = wakeMode ? '👂 “Hey Madhu” सुन रही हूँ...' : '✅ जवाब तैयार';
+        $('status').textContent = wakeMode ? '👂 “हे मधु” सुन रही हूँ...' : '✅ जवाब तैयार';
       };
       window.speechSynthesis.speak(utter);
     } catch(e){}
@@ -453,11 +448,10 @@ nav button.active{color:var(--gold);font-weight:700}
     voiceEnabled = prev;
   });
 
-  // Hey Madhu वेक-वर्ड मोड
   function startWakeListener(){
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if(!SR){
-      $('status').textContent = 'इस ब्राउज़र में लगातार सुनने की सुविधा नहीं है, माइक दबाएं।';
+      $('status').textContent = 'इस व्यू में लगातार सुनने की सुविधा नहीं है — Chrome खोलें या माइक दबाएं।';
       wakeMode = false;
       $('btnWakeToggle').textContent = '👂 Hey Madhu: बंद';
       $('btnWakeToggle').classList.remove('active');
@@ -467,30 +461,37 @@ nav button.active{color:var(--gold);font-weight:700}
       wakeRec = new SR();
       wakeRec.lang = 'hi-IN';
       wakeRec.continuous = true;
-      wakeRec.interimResults = false;
+      wakeRec.interimResults = true;
       wakeRec.onresult = ev => {
-        const last = ev.results[ev.results.length - 1];
-        const transcript = (last[0].transcript || '').trim();
-        const lower = transcript.toLowerCase();
-        if(lower.includes('hey madhu') || lower.includes('हे मधु') || lower.includes('मधु')){
-          const cleaned = transcript.replace(/hey\s*madhu|हे\s*मधु|मधु/gi, '').trim();
-          if(cleaned){
-            $('chatIn').value = cleaned;
-            sendPrompt();
-          } else {
-            $('status').textContent = 'जी अक्षय जी, बोलिए मैं सुन रही हूँ...';
-            speakText('जी अक्षय जी, बोलिए');
+        for(let i = ev.resultIndex; i < ev.results.length; i++){
+          const res = ev.results[i];
+          const transcript = (res[0].transcript || '').trim();
+          const lower = transcript.toLowerCase();
+          if(lower.includes('hey madhu') || lower.includes('हे मधु') || lower.includes('हे मधू') || lower.includes('मधु')){
+            const cleaned = transcript.replace(/hey\s*madhu|हे\s*मधु|हे\s*मधू|मधु/gi, '').trim();
+            if(cleaned && res.isFinal){
+              $('chatIn').value = cleaned;
+              sendPrompt();
+            } else if(res.isFinal) {
+              $('status').textContent = 'जी अक्षय जी, बोलिए मैं सुन रही हूँ...';
+              speakText('जी अक्षय जी, बोलिए');
+            }
           }
         }
       };
+      wakeRec.onerror = () => {
+        $('status').textContent = 'माइक की अनुमति दें या 🎙️ माइक दबाएं';
+      };
       wakeRec.onend = () => {
         if(wakeMode){
-          setTimeout(() => { if(wakeMode) startWakeListener(); }, 400);
+          setTimeout(() => { if(wakeMode) startWakeListener(); }, 350);
         }
       };
       wakeRec.start();
-      $('status').textContent = '👂 “Hey Madhu” सुन रही हूँ...';
-    } catch(e){}
+      $('status').textContent = '👂 “हे मधु” सुन रही हूँ...';
+    } catch(e){
+      $('status').textContent = 'माइक शुरू नहीं हो सका — 🎙️ माइक दबाएं';
+    }
   }
 
   $('btnWakeToggle').addEventListener('click', () => {
@@ -573,7 +574,8 @@ nav button.active{color:var(--gold);font-weight:700}
     if(!q && !imgBase64) return;
     const s = getSettings();
     if(!s.key){
-      $('reply').textContent = '⚠️ पहले नीचे "Settings" टैब में जाकर अपनी Gemini API Key सेव करें।';
+      $('status').textContent = '⚠️ Settings में API Key सेव करें';
+      $('reply').textContent = '⚠️ कृपया नीचे "Settings" टैब में जाकर अपनी Gemini API Key डालें और सेव करें, तभी "Hii" या किसी भी सवाल का जवाब आ पाएगा।';
       return;
     }
 
@@ -592,7 +594,4 @@ nav button.active{color:var(--gold);font-weight:700}
     const sysText = `${styleMap[s.style] || styleMap.friendly} उपयोगकर्ता और निर्माता की जानकारी: ${s.profile}`;
 
     const parts = [];
-    if(imgBase64){
-      parts.push({ inline_data: { mime_type: imgMime, data: imgBase64 } });
-    }
-    parts.push({ text: q || 'इस फ़ोटो को सरल हिंदी में समझाएं।' 
+  
