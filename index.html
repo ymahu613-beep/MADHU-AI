@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071712">
 <title>MADHU AI</title>
+
+<!-- MathJax: गणित के सूत्रों को सुंदर दिखाने के लिए -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
 <style>
 :root{
   --bg:#071712;
@@ -108,6 +121,51 @@ main{padding:8px 16px 96px}
 }
 h2{font-size:14px;margin:0;color:#f7e7be}
 
+/* जुड़ी हुई फ़ोटो का प्रीव्यू बॉक्स */
+.attach-preview{
+  background:#071610;
+  border:1px solid rgba(245,178,56,0.35);
+  border-radius:14px;
+  padding:10px;
+  margin-bottom:10px;
+}
+.attach-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:8px;
+}
+.attach-thumb{
+  width:64px;
+  height:64px;
+  border-radius:10px;
+  object-fit:cover;
+  border:1px solid var(--line);
+}
+.attach-meta{
+  flex:1;
+  font-size:12px;
+  color:var(--gold);
+  font-weight:600;
+}
+.attach-sub{
+  display:block;
+  font-size:11px;
+  color:var(--muted);
+  font-weight:400;
+  margin-top:2px;
+}
+.attach-caption{
+  width:100%;
+  padding:9px 11px;
+  border-radius:10px;
+  border:1px solid rgba(245,178,56,0.28);
+  background:#0b1e17;
+  color:#fff;
+  font-size:12px;
+}
+
 .row{display:flex;gap:8px}
 input, select, textarea{
   width:100%;padding:10px 12px;border-radius:11px;
@@ -123,9 +181,80 @@ button.mini{
   padding:6px 10px;border-radius:9px;border:1px solid var(--line);
   background:#122920;color:#f7e7be;font-size:11px;font-weight:600;cursor:pointer;
 }
-.reply{
-  line-height:1.68;font-size:14px;white-space:pre-wrap;color:#f7f5ef;
+
+/* बॉटम अपलोड शीट (Camera / Gallery / Files) */
+.sheet-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.62);
+  z-index:40;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
 }
+.sheet-box{
+  width:100%;
+  max-width:650px;
+  background:#1b1d1c;
+  border-top-left-radius:24px;
+  border-top-right-radius:24px;
+  padding:14px 18px 26px;
+  border-top:1px solid rgba(255,255,255,0.12);
+}
+.sheet-handle{
+  width:38px;
+  height:4px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.32);
+  margin:0 auto 14px;
+}
+.sheet-item{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:13px 10px;
+  background:none;
+  border:none;
+  color:#f5f5f5;
+  font-size:15px;
+  font-weight:500;
+  text-align:left;
+  cursor:pointer;
+  border-radius:12px;
+}
+.sheet-item:hover{
+  background:rgba(255,255,255,0.06);
+}
+.sheet-ico{
+  width:28px;
+  text-align:center;
+  font-size:20px;
+}
+
+.reply{
+  line-height:1.72;
+  font-size:14px;
+  color:#f7f5ef;
+  word-wrap:break-word;
+}
+.reply p{margin:0 0 10px}
+.reply p:last-child{margin-bottom:0}
+.reply h3{font-size:15px;color:var(--gold);margin:14px 0 6px}
+.reply ul{margin:6px 0 10px;padding-left:20px}
+.reply li{margin-bottom:6px}
+.reply strong{color:#ffe099}
+.math-block{
+  background:#071610;
+  border:1px solid rgba(245,178,56,0.22);
+  border-radius:12px;
+  padding:10px 14px;
+  margin:8px 0;
+  overflow-x:auto;
+  text-align:center;
+}
+.reply hr{border:none;border-top:1px solid var(--line);margin:12px 0}
+
 .item{
   display:flex;justify-content:space-between;align-items:center;gap:8px;
   padding:9px 11px;background:#071610;border-radius:10px;margin-top:8px;font-size:13px;
@@ -134,9 +263,7 @@ button.mini{
   background:#3a1818;color:#ff9aa2;border:none;
   padding:5px 9px;border-radius:8px;cursor:pointer;font-size:12px;
 }
-.field-label{
-  display:block;font-size:12px;color:var(--muted);margin:10px 0 5px;
-}
+.field-label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}
 
 nav{
   position:fixed;bottom:0;left:0;right:0;
@@ -172,18 +299,31 @@ nav button.active{color:var(--gold);font-weight:700}
       </div>
       <div class="status" id="status">तैयार हूँ — “हे मधु” बोलें या माइक दबाएं</div>
       <div class="controls">
-        <button type="button" class="small-btn" id="btnCam">📷 कैमरा</button>
+        <button type="button" class="small-btn" id="btnOpenUpload">📎 फ़ोटो / फ़ाइल</button>
         <button type="button" class="mic-btn" id="btnMic">🎙️</button>
         <button type="button" class="small-btn" id="btnWakeToggle">👂 हे मधु: बंद</button>
-        <button type="button" class="small-btn" id="btnGal">🖼️ गैलरी</button>
       </div>
       <input id="camInput" type="file" accept="image/*" capture="environment" class="hidden">
       <input id="galInput" type="file" accept="image/*" class="hidden">
+      <input id="fileInput" type="file" accept="image/*" class="hidden">
     </div>
 
     <div class="card">
+      <!-- फ़ोटो अपलोड होने के बाद दिखने वाला प्रीव्यू और उसके नीचे सवाल लिखने का बॉक्स -->
+      <div id="attachBox" class="attach-preview hidden">
+        <div class="attach-top">
+          <img id="attachThumb" class="attach-thumb" alt="चुनी गई फ़ोटो">
+          <div class="attach-meta">
+            फ़ोटो अपलोड हो गई है
+            <span class="attach-sub" id="attachName">image.jpg</span>
+          </div>
+          <button type="button" class="del" id="btnRemoveImg">✕ हटाएं</button>
+        </div>
+        <input id="imgAskIn" class="attach-caption" type="text" placeholder="इस फ़ोटो में आप क्या चाहते हैं या क्या पूछना चाहते हैं? (यहाँ लिखें)">
+      </div>
+
       <div class="row">
-        <input id="chatIn" type="text" placeholder="यहाँ लिखें (जैसे Hii)..." autocomplete="off">
+        <input id="chatIn" type="text" placeholder="यहाँ लिखें (जैसे Hii) या पूछें..." autocomplete="off">
         <button type="button" class="primary" id="btnAsk">पूछें</button>
       </div>
     </div>
@@ -264,6 +404,22 @@ nav button.active{color:var(--gold);font-weight:700}
   </section>
 </main>
 
+<!-- नीचे खुलने वाला अपलोड पॉप-अप मेनू -->
+<div id="uploadSheet" class="sheet-backdrop hidden">
+  <div class="sheet-box" onclick="event.stopPropagation()">
+    <div class="sheet-handle"></div>
+    <button type="button" class="sheet-item" id="pickCam">
+      <span class="sheet-ico">📷</span><span>Camera</span>
+    </button>
+    <button type="button" class="sheet-item" id="pickGal">
+      <span class="sheet-ico">🖼️</span><span>Gallery</span>
+    </button>
+    <button type="button" class="sheet-item" id="pickFile">
+      <span class="sheet-ico">📎</span><span>Files</span>
+    </button>
+  </div>
+</div>
+
 <nav>
   <button type="button" class="active" data-tab="home">🏠<span>Assistant</span></button>
   <button type="button" data-tab="history">🕒<span>History</span></button>
@@ -319,12 +475,146 @@ nav button.active{color:var(--gold);font-weight:700}
     $('keyStatus').textContent = '✅ सेटिंग्स सेव हो गईं!';
   });
 
+  // अपलोड पॉप-अप शीट खोलना और बंद करना
+  $('btnOpenUpload').addEventListener('click', () => {
+    $('uploadSheet').classList.remove('hidden');
+  });
+  $('uploadSheet').addEventListener('click', () => {
+    $('uploadSheet').classList.add('hidden');
+  });
+  $('pickCam').addEventListener('click', () => {
+    $('uploadSheet').classList.add('hidden');
+    $('camInput').click();
+  });
+  $('pickGal').addEventListener('click', () => {
+    $('uploadSheet').classList.add('hidden');
+    $('galInput').click();
+  });
+  $('pickFile').addEventListener('click', () => {
+    $('uploadSheet').classList.add('hidden');
+    $('fileInput').click();
+  });
+
+  function clearAttachment(){
+    imgBase64 = null;
+    imgMime = null;
+    $('camInput').value = '';
+    $('galInput').value = '';
+    $('fileInput').value = '';
+    $('imgAskIn').value = '';
+    $('attachThumb').src = '';
+    $('attachBox').classList.add('hidden');
+  }
+  $('btnRemoveImg').addEventListener('click', () => {
+    clearAttachment();
+    $('status').textContent = 'फ़ोटो हटा दी गई';
+  });
+
+  function onFilePick(e){
+    const f = e.target.files && e.target.files[0];
+    if(!f) return;
+    const r = new FileReader();
+    r.onload = ev => {
+      const fullData = String(ev.target.result || '');
+      const parts = fullData.split(',');
+      if(parts.length === 2){
+        imgMime = f.type || 'image/jpeg';
+        imgBase64 = parts[1];
+        $('attachThumb').src = fullData;
+        $('attachName').textContent = f.name || 'फ़ोटो';
+        $('attachBox').classList.remove('hidden');
+        $('imgAskIn').focus();
+        $('status').textContent = '📷 फ़ोटो अपलोड हो गई — नीचे लिखें कि आप क्या चाहते हैं';
+      }
+    };
+    r.readAsDataURL(f);
+  }
+  $('camInput').addEventListener('change', onFilePick);
+  $('galInput').addEventListener('change', onFilePick);
+  $('fileInput').addEventListener('change', onFilePick);
+
+  // साफ़ और सुंदर HTML/गणित रेंडरिंग फंक्शन
+  function formatResponseHTML(raw){
+    if(!raw) return '';
+    let text = raw
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+
+    const mathBlocks = [];
+    text = text.replace(/\$\$([\s\S]*?)\$\$/g, (_, eq) => {
+      const idx = mathBlocks.length;
+      mathBlocks.push(`<div class="math-block">$$${eq.trim()}$$</div>`);
+      return `__MATH_BLOCK_${idx}__`;
+    });
+
+    text = text.replace(/^###\s+(.*)$/gm, '<h3>$1</h3>');
+    text = text.replace(/^##\s+(.*)$/gm, '<h3>$1</h3>');
+    text = text.replace(/^---$/gm, '<hr>');
+    text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+
+    const lines = text.split('\n');
+    let out = [];
+    let inList = false;
+
+    for(let line of lines){
+      const trimmed = line.trim();
+      const bulletMatch = trimmed.match(/^[\*\-]\s+(.*)$/);
+      if(bulletMatch){
+        if(!inList){
+          out.push('<ul>');
+          inList = true;
+        }
+        out.push(`<li>${bulletMatch[1]}</li>`);
+      } else {
+        if(inList){
+          out.push('</ul>');
+          inList = false;
+        }
+        if(trimmed.startsWith('<h3>') || trimmed === '<hr>' || trimmed.startsWith('__MATH_BLOCK_')){
+          out.push(trimmed);
+        } else if(trimmed.length > 0){
+          out.push(`<p>${trimmed}</p>`);
+        }
+      }
+    }
+    if(inList) out.push('</ul>');
+
+    let html = out.join('\n');
+    mathBlocks.forEach((blk, i) => {
+      html = html.replace(`__MATH_BLOCK_${i}__`, blk);
+    });
+    return html;
+  }
+
+  function renderMath(){
+    if(window.MathJax && window.MathJax.typesetPromise){
+      window.MathJax.typesetPromise([$('reply')]).catch(() => {});
+    }
+  }
+
+  function cleanTextForSpeech(raw){
+    return String(raw || '')
+      .replace(/\$\$/g, ' ')
+      .replace(/\$/g, ' ')
+      .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '$1 बटा $2')
+      .replace(/\\sqrt\[3\]\{([^}]+)\}/g, '$1 का घनमूल')
+      .replace(/\\sqrt\{([^}]+)\}/g, '$1 का वर्गमूल')
+      .replace(/\\times/g, ' गुणा ')
+      .replace(/\^0/g, ' की घात 0')
+      .replace(/\^\{([^}]+)\}/g, ' की घात $1')
+      .replace(/[*#_`\\{}]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
   function speakText(text){
     if(!voiceEnabled || !text || !('speechSynthesis' in window)) return;
     try {
       window.speechSynthesis.cancel();
       const s = getSettings();
-      const utter = new SpeechSynthesisUtterance(text);
+      const spoken = cleanTextForSpeech(text);
+      const utter = new SpeechSynthesisUtterance(spoken);
       utter.lang = 'hi-IN';
       utter.rate = parseFloat(s.speed || '1.0') || 1.0;
       const voices = window.speechSynthesis.getVoices();
@@ -379,217 +669,4 @@ nav button.active{color:var(--gold);font-weight:700}
           const lower = transcript.toLowerCase();
           if(lower.includes('hey madhu') || lower.includes('हे मधु') || lower.includes('हे मधू') || lower.includes('मधु')){
             const cleaned = transcript.replace(/hey\s*madhu|हे\s*मधु|हे\s*मधू|मधु/gi, '').trim();
-            if(cleaned && res.isFinal){
-              $('chatIn').value = cleaned;
-              sendPrompt();
-            } else if(res.isFinal) {
-              $('status').textContent = 'जी अक्षय जी, बोलिए...';
-              speakText('जी अक्षय जी, बोलिए');
-            }
-          }
-        }
-      };
-      wakeRec.onerror = () => {
-        $('status').textContent = 'माइक अनुमति दें या 🎙️ माइक दबाएं';
-      };
-      wakeRec.onend = () => {
-        if(wakeMode){
-          setTimeout(() => { if(wakeMode) startWakeListener(); }, 350);
-        }
-      };
-      wakeRec.start();
-      $('status').textContent = '👂 “हे मधु” सुन रही हूँ...';
-    } catch(e){
-      $('status').textContent = 'माइक शुरू नहीं हो सका — 🎙️ माइक दबाएं';
-    }
-  }
-
-  $('btnWakeToggle').addEventListener('click', () => {
-    wakeMode = !wakeMode;
-    $('btnWakeToggle').textContent = wakeMode ? '👂 हे मधु: चालू' : '👂 हे मधु: बंद';
-    $('btnWakeToggle').classList.toggle('active', wakeMode);
-    if(wakeMode){
-      startWakeListener();
-    } else {
-      if(wakeRec){ try { wakeRec.stop(); } catch(e){} wakeRec = null; }
-      $('status').textContent = 'तैयार हूँ — लिखें या माइक दबाएं';
-    }
-  });
-
-  function showTab(tab){
-    ['home','history','tasks','notes','settings'].forEach(t => {
-      const sec = $('tab-' + t);
-      if(sec) sec.classList.toggle('hidden', t !== tab);
-    });
-    document.querySelectorAll('nav button').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.tab === tab);
-    });
-  }
-
-  document.querySelectorAll('nav button').forEach(btn => {
-    btn.addEventListener('click', () => showTab(btn.dataset.tab));
-  });
-
-  $('btnCam').addEventListener('click', () => $('camInput').click());
-  $('btnGal').addEventListener('click', () => $('galInput').click());
-
-  function onFilePick(e){
-    const f = e.target.files && e.target.files[0];
-    if(!f) return;
-    const r = new FileReader();
-    r.onload = ev => {
-      const parts = String(ev.target.result || '').split(',');
-      if(parts.length === 2){
-        imgMime = f.type || 'image/jpeg';
-        imgBase64 = parts[1];
-        $('status').textContent = '📷 फ़ोटो जुड़ गई — अब "पूछें" दबाएं';
-      }
-    };
-    r.readAsDataURL(f);
-  }
-  $('camInput').addEventListener('change', onFilePick);
-  $('galInput').addEventListener('change', onFilePick);
-
-  function renderHistory(){
-    if(!historyPairs.length){
-      $('histList').textContent = 'अभी कोई बातचीत सेव नहीं है।';
-      return;
-    }
-    $('histList').innerHTML = historyPairs.slice(0, 15).map(h =>
-      `<div class="item"><div><b>आप:</b> ${h.q}<br><b>मधु:</b> ${h.a.slice(0, 160)}</div></div>`
-    ).join('');
-  }
-
-  $('btnClearHist').addEventListener('click', () => {
-    historyPairs = [];
-    localStorage.removeItem('madhu_clean_hist');
-    renderHistory();
-  });
-
-  async function sendPrompt(){
-    const q = $('chatIn').value.trim();
-    if(!q && !imgBase64) return;
-    const s = getSettings();
-    if(!s.key){
-      $('status').textContent = '⚠️ Settings में API Key सेव करें';
-      $('reply').textContent = '⚠️ कृपया नीचे "Settings" टैब में अपनी Gemini API Key डालकर सेव करें।';
-      return;
-    }
-
-    if('speechSynthesis' in window) window.speechSynthesis.cancel();
-    $('chatIn').value = '';
-    $('status').textContent = '⏳ जवाब आ रहा है...';
-    $('reply').textContent = 'प्रतीक्षा करें...';
-
-    const styleMap = {
-      friendly: 'तुम MADHU AI हो। बिल्कुल एक आत्मीय, सहज और भरोसेमंद साथी की तरह शुद्ध व सरल हिंदी में सीधी काम की बात कहो।',
-      short: 'तुम MADHU AI हो। बहुत छोटा और सीधा हिंदी में जवाब दो।',
-      detailed: 'तुम MADHU AI हो। हर बात को विस्तार से और सरल हिंदी में समझाओ।'
-    };
-
-    const sysText = `${styleMap[s.style] || styleMap.friendly} परिचय: ${s.profile}`;
-
-    const parts = [];
-    if(imgBase64){
-      parts.push({ inline_data: { mime_type: imgMime, data: imgBase64 } });
-    }
-    parts.push({ text: q || 'इस फ़ोटो को सरल हिंदी में समझाएं।' });
-
-    try {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(s.key)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          system_instruction: { parts: [{ text: sysText }] },
-          contents: [{ role: 'user', parts }]
-        })
-      });
-      const data = await res.json();
-      if(data.error) throw new Error(data.error.message);
-
-      const ans = data.candidates?.[0]?.content?.parts?.map(p => p.text).join('') || 'जवाब नहीं मिल पाया।';
-      imgBase64 = null;
-      imgMime = null;
-      $('camInput').value = '';
-      $('galInput').value = '';
-
-      lastReplyText = ans;
-      $('reply').textContent = ans;
-      $('status').textContent = wakeMode ? '👂 “हे मधु” सुन रही हूँ...' : '✅ जवाब तैयार';
-      speakText(ans);
-
-      historyPairs.unshift({ q: q || '[फ़ोटो]', a: ans });
-      localStorage.setItem('madhu_clean_hist', JSON.stringify(historyPairs.slice(0, 20)));
-      renderHistory();
-    } catch(err){
-      $('status').textContent = '❌ त्रुटि';
-      $('reply').textContent = 'त्रुटि: ' + err.message;
-    }
-  }
-
-  $('btnAsk').addEventListener('click', sendPrompt);
-  $('chatIn').addEventListener('keydown', e => { if(e.key === 'Enter') sendPrompt(); });
-
-  $('btnMic').addEventListener('click', () => {
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if(!SR){
-      $('status').textContent = 'Chrome में खोलें या टाइप करें';
-      return;
-    }
-    const rec = new SR();
-    rec.lang = 'hi-IN';
-    $('status').textContent = '🎙️ बोलिए...';
-    rec.onresult = ev => {
-      $('chatIn').value = ev.results[0][0].transcript;
-      sendPrompt();
-    };
-    rec.onerror = () => { $('status').textContent = 'आवाज़ नहीं सुनी जा सकी'; };
-    rec.start();
-  });
-
-  function renderLists(){
-    const tasks = JSON.parse(localStorage.getItem('madhu_tasks') || '[]');
-    $('taskList').innerHTML = tasks.map((t,i) =>
-      `<div class="item"><span>${t}</span><button type="button" class="del" onclick="window.__delTask(${i})">हटाएं</button></div>`
-    ).join('');
-    const notes = JSON.parse(localStorage.getItem('madhu_notes') || '[]');
-    $('noteList').innerHTML = notes.map((n,i) =>
-      `<div class="item"><span>${n}</span><button type="button" class="del" onclick="window.__delNote(${i})">हटाएं</button></div>`
-    ).join('');
-  }
-  window.__delTask = i => {
-    const tasks = JSON.parse(localStorage.getItem('madhu_tasks') || '[]');
-    tasks.splice(i,1);
-    localStorage.setItem('madhu_tasks', JSON.stringify(tasks));
-    renderLists();
-  };
-  window.__delNote = i => {
-    const notes = JSON.parse(localStorage.getItem('madhu_notes') || '[]');
-    notes.splice(i,1);
-    localStorage.setItem('madhu_notes', JSON.stringify(notes));
-    renderLists();
-  };
-  $('btnAddTask').addEventListener('click', () => {
-    const v = $('taskIn').value.trim(); if(!v) return;
-    const tasks = JSON.parse(localStorage.getItem('madhu_tasks') || '[]');
-    tasks.unshift(v);
-    localStorage.setItem('madhu_tasks', JSON.stringify(tasks));
-    $('taskIn').value = '';
-    renderLists();
-  });
-  $('btnAddNote').addEventListener('click', () => {
-    const v = $('noteIn').value.trim(); if(!v) return;
-    const notes = JSON.parse(localStorage.getItem('madhu_notes') || '[]');
-    notes.unshift(v);
-    localStorage.setItem('madhu_notes', JSON.stringify(notes));
-    $('noteIn').value = '';
-    renderLists();
-  });
-
-  loadSettingsUI();
-  renderHistory();
-  renderLists();
-})();
-</script>
-</body>
-</html>
+            if(cle
