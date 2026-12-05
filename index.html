@@ -57,12 +57,18 @@ h1 span{color:var(--pink)}
   border-radius:20px;
   color:var(--cyan);
   box-shadow:0 0 12px rgba(0,242,254,0.2);
+  cursor:pointer;
+}
+.badge.off{
+  background:rgba(255,255,255,0.07);
+  border-color:rgba(255,255,255,0.2);
+  color:#c5d2f5;
+  box-shadow:none;
 }
 .sub{color:var(--muted);font-size:11px}
 
 main{position:relative;z-index:2;max-width:650px;margin:auto;padding:8px 16px 95px}
 
-/* 3D Hologram Avatar Stage */
 .stage{
   position:relative;
   display:flex;
@@ -123,7 +129,6 @@ main{position:relative;z-index:2;max-width:650px;margin:auto;padding:8px 16px 95
   50%{transform:scale(1.03) translateY(-2px)}
 }
 
-/* Realistic Lip-Sync & Head Motion Overlay when Speaking */
 .mouth-sync{
   position:absolute;
   left:50%;
@@ -160,7 +165,6 @@ main{position:relative;z-index:2;max-width:650px;margin:auto;padding:8px 16px 95
   100%{height:14px; width:21px; transform:translate(-50%, -46%) scaleY(1.35)}
 }
 
-/* Sound Wave Bars */
 .wave-bars{
   display:flex;
   align-items:center;
@@ -292,13 +296,12 @@ nav button.active{color:var(--cyan);font-weight:700}
 <header>
   <div>
     <h1>MADHU <span>AI</span></h1>
-    <div class="sub">3D Hologram & Google Search Assistant</div>
+    <div class="sub">3D Hologram Personal Assistant</div>
   </div>
-  <div class="badge">● HOLO-SYNC LIVE</div>
+  <div class="badge off" id="searchToggle" onclick="toggleSearchMode()">🌐 Search: OFF</div>
 </header>
 
 <main>
-  <!-- HOME TAB -->
   <section id="tab-home">
     <div class="stage" id="stage">
       <div class="holo-ring">
@@ -320,16 +323,15 @@ nav button.active{color:var(--cyan);font-weight:700}
     </div>
 
     <div class="chips">
-      <div class="chip" onclick="quickAsk('आज की मुख्य ताज़ा ख़बरें क्या हैं?')">📰 ताज़ा ख़बरें</div>
-      <div class="chip" onclick="quickAsk('आज छत्तीसगढ़ का मौसम कैसा है?')">🌤️ मौसम</div>
-      <div class="chip" onclick="quickAsk('बस्तर के प्रसिद्ध पर्यटन स्थल कौन से हैं?')">🏞️ बस्तर पर्यटन</div>
+      <div class="chip" onclick="quickAsk('बस्तर और छत्तीसगढ़ के प्रसिद्ध पर्यटन स्थल बताओ')">🏞️ बस्तर पर्यटन</div>
       <div class="chip" onclick="quickAsk('एक नया हिंदी रोमांटिक या लोकगीत मुखड़ा लिखो')">🎵 गाना लिखें</div>
       <div class="chip" onclick="quickAsk('YouTube वीडियो वायरल करने के 5 तरीके बताओ')">🚀 YouTube टिप्स</div>
+      <div class="chip" onclick="quickAsk('आज कोई प्रेरणादायक विचार सुनाओ')">✨ सुविचार</div>
     </div>
 
     <div class="card">
       <div class="row">
-        <input id="chatIn" placeholder="Google से कुछ भी पूछें या लिखें..." onkeydown="if(event.key==='Enter')sendChat()">
+        <input id="chatIn" placeholder="कुछ भी पूछें या लिखें..." onkeydown="if(event.key==='Enter')sendChat()">
         <button class="btn" onclick="sendChat()">पूछें</button>
       </div>
     </div>
@@ -343,7 +345,7 @@ nav button.active{color:var(--cyan);font-weight:700}
           <button class="btn sec" style="padding:5px 9px;font-size:11px" onclick="clearHistory()">🗑️</button>
         </div>
       </h2>
-      <div class="reply" id="reply">नमस्ते! अब मैं 3D होलोग्राम डैशबोर्ड और लाइव Google Search के साथ तैयार हूँ। मुझसे कुछ भी पूछें—मैं बोलकर और होंठ हिलाकर जवाब दूँगी!</div>
+      <div class="reply" id="reply">नमस्ते! अब मैं 3D होलोग्राम डैशबोर्ड के साथ तैयार हूँ। मुझसे कोई भी सवाल पूछें—मैं बोलकर और होंठ हिलाकर जवाब दूँगी!</div>
       <div id="searchBadge"></div>
     </div>
 
@@ -353,11 +355,10 @@ nav button.active{color:var(--cyan);font-weight:700}
         <input id="apiKeyInput" type="password" placeholder="AIzaSy... अपनी API Key पेस्ट करें">
         <button class="btn" onclick="saveKey()">सेव</button>
       </div>
-      <div class="sub" style="margin-top:6px" id="keyStatus">Google Search और वॉइस लिप-सिंक के लिए अपनी Key सेव करें।</div>
+      <div class="sub" style="margin-top:6px" id="keyStatus">वॉइस लिप-सिंक और AI जवाबों के लिए अपनी Key सेव करें।</div>
     </div>
   </section>
 
-  <!-- TASKS TAB -->
   <section id="tab-tasks" class="hidden">
     <div class="card">
       <h2>✅ आज के काम (Tasks)</h2>
@@ -369,7 +370,6 @@ nav button.active{color:var(--cyan);font-weight:700}
     </div>
   </section>
 
-  <!-- NOTES TAB -->
   <section id="tab-notes" class="hidden">
     <div class="card">
       <h2>📝 मेरे नोट्स (Notes)</h2>
@@ -393,6 +393,19 @@ const $ = id => document.getElementById(id);
 let chatHistory = [];
 let lastReplyText = "";
 let lipInterval = null;
+let searchEnabled = false;
+
+function toggleSearchMode(){
+  searchEnabled = !searchEnabled;
+  const btn = $('searchToggle');
+  if(searchEnabled){
+    btn.textContent = '🌐 Search: ON';
+    btn.classList.remove('off');
+  } else {
+    btn.textContent = '🌐 Search: OFF';
+    btn.classList.add('off');
+  }
+}
 
 function showTab(t){
   ['home','tasks','notes'].forEach(x=>{
@@ -405,7 +418,7 @@ function loadKey(){
   const k = localStorage.getItem('madhu_gemini_key') || '';
   if(k){
     $('apiKeyInput').value = k;
-    $('keyStatus').textContent = '✅ API Key सेव है — Google Search और Lip-Sync चालू है।';
+    $('keyStatus').textContent = '✅ API Key सेव है — MADHU AI तैयार है।';
     $('keyStatus').style.color = '#8ff7c5';
   }
 }
@@ -415,7 +428,7 @@ function saveKey(){
   localStorage.setItem('madhu_gemini_key', k);
   $('keyStatus').textContent = '✅ API Key सफलतापूर्वक सेव हो गई!';
   $('keyStatus').style.color = '#8ff7c5';
-  speak('आपकी एपीआई की सेव हो गई है। अब मैं बोलकर आपके हर सवाल का जवाब दूँगी।');
+  speak('आपकी एपीआई की सेव हो गई है। अब आप मुझसे कुछ भी पूछ सकते हैं।');
 }
 
 function startLipSync(){
@@ -528,28 +541,32 @@ async function askMadhu(prompt){
     return;
   }
 
-  $('status').textContent = '🔍 Google पर खोज रही हूँ...';
-  $('reply').textContent = '⏳ सोच रही हूँ और ताज़ा जानकारी ढूंढ रही हूँ...';
+  $('status').textContent = searchEnabled ? '🌐 Search के साथ सोच रही हूँ...' : '✨ सोच रही हूँ...';
+  $('reply').textContent = '⏳ जवाब तैयार कर रही हूँ...';
   $('searchBadge').innerHTML = '';
   $('chatIn').value = '';
 
   chatHistory.push({ role: 'user', parts: [{ text: prompt }] });
-  if(chatHistory.length > 10) chatHistory = chatHistory.slice(-10);
+  if(chatHistory.length > 8) chatHistory = chatHistory.slice(-8);
 
-  const systemPrompt = `तुम MADHU AI हो — एक बेहद बुद्धिमान, मिलनसार और आधुनिक हिंदी 3D पर्सनल असिस्टेंट, जो Google Gemini और ChatGPT की तरह हर विषय की गहरी जानकारी रखती है।
+  const systemPrompt = `तुम MADHU AI हो — एक बुद्धिमान, मिलनसार और आधुनिक हिंदी 3D पर्सनल असिस्टेंट।
 - यूज़र के हर सवाल का सटीक, सरल और स्पष्ट हिंदी (या यूज़र की भाषा) में जवाब दो।
-- ताज़ा ख़बरों, मौसम, खेल, विज्ञान, इतिहास, कोडिंग, पढ़ाई, तकनीक और सामान्य ज्ञान के लिए Google Search की ताज़ा जानकारी का उपयोग करो।
-- चूँकि तुम बोलकर जवाब देती हो, इसलिए जवाब सहज, संवादात्मक और स्पष्ट रखो।`;
+- सामान्य ज्ञान, गाने/स्क्रिप्ट, YouTube आइडिया, छत्तीसगढ़/बस्तर की संस्कृति, पढ़ाई और कोडिंग के बेहतरीन व मददगार जवाब दो।
+- चूँकि तुम बोलकर जवाब देती हो, इसलिए जवाब सहज और स्पष्ट रखो।`;
+
+  const payload = {
+    system_instruction: { parts: [{ text: systemPrompt }] },
+    contents: chatHistory
+  };
+  if(searchEnabled){
+    payload.tools = [{ google_search: {} }];
+  }
 
   try {
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(key)}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: systemPrompt }] },
-        contents: chatHistory,
-        tools: [{ google_search: {} }]
-      })
+      body: JSON.stringify(payload)
     });
 
     const data = await res.json();
@@ -564,14 +581,14 @@ async function askMadhu(prompt){
     $('reply').textContent = answer;
     $('status').textContent = '🗣️ MADHU बोल रही है...';
     if(usedSearch){
-      $('searchBadge').innerHTML = '<span class="src-tag">🌐 Google Search से ताज़ा जानकारी ली गई</span>';
+      $('searchBadge').innerHTML = '<span class="src-tag">🌐 Google Search से जानकारी ली गई</span>';
     }
     speak(answer);
 
   } catch(err) {
     stopLipSync();
     $('status').textContent = '❌ त्रुटि हुई';
-    $('reply').textContent = 'समस्या आई: ' + err.message + '\n\n(कृपया जांचें कि आपका इंटरनेट चालू है और नीचे सही Gemini API Key सेव है।)';
+    $('reply').textContent = 'समस्या आई: ' + err.message;
   }
 }
 
@@ -610,6 +627,7 @@ if('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => {};
 </script>
 </body>
 </html>
+
 
 
 
