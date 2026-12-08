@@ -1,24 +1,208 @@
-{
-  "name": "MADHU AI",
-  "short_name": "MADHU AI",
-  "description": "MADHU AI - आपकी स्मार्ट हिंदी पर्सनल वॉइस असिस्टेंट",
-  "start_url": "/MADHU-AI/",
-  "scope": "/MADHU-AI/",
-  "display": "standalone",
-  "background_color": "#080b18",
-  "theme_color": "#090b18",
-  "icons": [
-    {
-      "src": "madhu-avatar.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "madhu-avatar.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
-  ]
+
+const MODEL = "gemini-3.5-flash-lite";
+
+const ALLOWED_ORIGIN =
+  "https://ymahu613-beep.github.io";
+
+const SYSTEM_PROMPT = `
+You are MADHU AI, a helpful personal AI assistant.
+Your default language is Hindi.
+You can also communicate in English.
+Help with writing, coding, education, creative ideas,
+Gondi songs, Adivasi culture, video scripts and YouTube content.
+Be polite, clear, accurate and helpful.
+Never claim to have performed actions you did not perform.
+`;
+
+function corsHeaders() {
+  return {
+    "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Content-Type": "application/json; charset=utf-8",
+    "Vary": "Origin"
+  };
 }
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: corsHeaders()
+  });
+}
+
+export default {
+  async fetch(request, env) {
+
+    const url = new URL(request.url);
+    const origin = request.headers.get("Origin");
+
+    // CORS security
+    if (origin && origin !== ALLOWED_ORIGIN) {
+      return json({
+        error: "Origin not allowed"
+      }, 403);
+    }
+
+    // Browser preflight
+    if (request.method === "OPTIONS") {
+      return new Response(null, {
+        status: 204,
+        headers: corsHeaders()
+      });
+    }
+
+    // Backend health check
+    if (url.pathname === "/" && request.method === "GET") {
+      return json({
+        status: "online",
+        app: "MADHU AI",
+        model: MODEL,
+        message: "Gemini Backend Ready"
+      });
+    }
+
+    // Chat endpoint
+    if (url.pathname === "/chat" &&
+        request.method === "POST") {
+
+      try {
+
+        if (!env.GEMINI_API_KEY) {
+          return json({
+            error: "Gemini API key is missing"
+          }, 500);
+        }
+
+        const body = await request.json();
+
+        let messages = Array.isArray(body.messages)
+          ? body.messages
+          : [];
+
+        // Backward-compatible single message
+        if (!messages.length && body.message) {
+          messages = [{
+            role: "user",
+            text: body.message
+          }];
+        }
+
+        messages = messages
+          .filter(m =>
+            m &&
+            typeof m.text === "string" &&
+            m.text.trim()
+          )
+          .slice(-12);
+
+        if (!messages.length) {
+          return json({
+            error: "Please enter a message"
+          }, 400);
+        }
+
+        // Gemini conversation format
+        const contents = messages.map(m => ({
+          role:
+            m.role === "ai" || m.role === "model"
+              ? "model"
+              : "user",
+          parts: [{
+            text: m.text.slice(0, 12000)
+          }]
+        }));
+
+        // Gemini 3.5 Flash-Lite API
+        const endpoint =
+          "https://generativelanguage.googleapis.com/v1beta/models/" +
+          MODEL +
+          ":generateContent?key=" +
+          encodeURIComponent(env.GEMINI_API_KEY);
+
+        const geminiResponse = await fetch(endpoint, {
+
+          method: "POST",
+
+          headers: {
+            "Content-Type": "application/json"
+          },
+
+          body: JSON.stringify({
+
+            systemInstruction: {
+              parts: [{
+                text: SYSTEM_PROMPT
+              }]
+            },
+
+            contents: contents,
+
+            generationConfig: {
+              maxOutputTokens: 2048
+            }
+
+          })
+
+        });
+
+        const result = await geminiResponse.json();
+
+        if (!geminiResponse.ok) {
+
+          console.error(
+            "Gemini API error:",
+            result.error?.code,
+            result.error?.message
+          );
+
+          return json({
+            error: "Gemini API request failed",
+            details:
+              result.error?.message ||
+              "Please check your API key and model access.",
+            code: result.error?.code || geminiResponse.status
+          }, 502);
+
+        }
+
+        const reply =
+          result.candidates?.[0]?.content?.parts
+            ?.map(part => part.text || "")
+            .join("")
+            .trim();
+
+        if (!reply) {
+          return json({
+            error: "No AI response received",
+            details:
+              "The model returned no text. Please try again."
+          }, 502);
+        }
+
+        return json({
+          success: true,
+          app: "MADHU AI",
+          model: MODEL,
+          reply: reply
+        });
+
+      } catch (error) {
+
+        console.error("Worker error:", error);
+
+        return json({
+          error: "Backend processing failed",
+          details: "Please try again."
+        }, 500);
+
+      }
+    }
+
+    return json({
+      error: "Route not found",
+      available: ["/", "/chat"]
+    }, 404);
+
+  }
+};
