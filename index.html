@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090909">
+<link rel="manifest" href="./manifest.webmanifest">
 <meta name="description" content="MADHU AI - Personal AI Assistant">
 <title>MADHU AI</title>
 <style>
@@ -168,40 +169,4 @@ function renderHistory(){
 function renderNotes(){
  const root=$("notesList");root.replaceChildren();
  if(!notes.length){const n=document.createElement("div");n.className="notice";n.textContent="आपके Notes और Tasks यहाँ दिखाई देंगे।";root.append(n);return}
- notes.forEach(n=>{const div=document.createElement("div");div.className="item";const info=document.createElement("div");const b=document.createElement("b");b.textContent=(n.type==="task"?"☑ Task":"📝 Note")+" · "+n.text;const small=document.createElement("small");small.textContent=n.time||"";info.append(b,small);const del=document.createElement("button");del.textContent="×";del.title="Delete";del.onclick=()=>{notes=notes.filter(x=>x.id!==n.id);save(STORE.notes,notes);renderNotes()};div.append(info,del);root.append(div)})
-}
-function addNote(){const text=$("noteInput").value.trim();if(!text)return;notes.unshift({id:Date.now(),text,type:$("noteType").value,time:new Date().toLocaleString("hi-IN")});save(STORE.notes,notes);$("noteInput").value="";renderNotes()}
-function fillSettings(){$("apiUrl").value=settings.apiUrl||"";$("language").value=settings.language||"hi-IN";$("voiceSelect").value=settings.voice||"on";$("assistantName").value=settings.assistantName||"MADHU AI";$("languageLabel").textContent=languageLabel()}
-function saveSettings(){settings.apiUrl=$("apiUrl").value.trim();settings.language=$("language").value;settings.voice=$("voiceSelect").value;settings.assistantName=$("assistantName").value.trim()||"MADHU AI";save(STORE.settings,settings);$("languageLabel").textContent=languageLabel();$("settingsMessage").textContent="Settings इस डिवाइस में सेव हो गई हैं।";setupRecognition()}
-async function testConnection(){
- const url=$("apiUrl").value.trim().replace(/\/+$/,"");$("settingsMessage").textContent="कनेक्शन जाँचा जा रहा है…";
- if(!url){$("settingsMessage").textContent="पहले Worker URL डालें।";return}
- try{const r=await fetch(url+"/health",{method:"GET"});if(!r.ok)throw new Error("HTTP "+r.status);$("settingsMessage").textContent="Worker का /health endpoint उपलब्ध है।";setStatus("Worker ऑनलाइन",true)}
- catch(e){$("settingsMessage").textContent="Health जाँच सफल नहीं हुई। यदि आपके Worker में /health route नहीं है, तो यह सामान्य है। असली जाँच के लिए एक छोटा Chat संदेश भेजें।";setStatus("Health endpoint की पुष्टि नहीं हुई",false)}
-}
-function selectMode(mode){currentMode=mode;document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));$("chatSub").textContent=mode==="voice"?"Voice Mode · बोलकर बातचीत करें":"MADHU AI से कुछ भी पूछें";if(mode==="voice"){setupRecognition();$("messageInput").placeholder="माइक दबाकर बोलें या यहाँ लिखें…"}else $("messageInput").placeholder="यहाँ अपना संदेश लिखें…"}
-$("sendBtn").addEventListener("click",sendMessage);
-$("messageInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}});
-$("newChatBtn").addEventListener("click",newChat);
-$("historyBtn").addEventListener("click",()=>{renderHistory();showOnly("historyView")});
-$("settingsBtn").addEventListener("click",()=>{fillSettings();showOnly("settingsView")});
-$("backFromHistory").addEventListener("click",()=>showOnly("chatView"));
-$("backFromSettings").addEventListener("click",()=>showOnly("chatView"));
-$("clearHistoryBtn").addEventListener("click",()=>{if(confirm("क्या आप सभी Chat History मिटाना चाहते हैं?")){history=[];save(STORE.history,history);renderHistory()}});
-$("addNoteBtn").addEventListener("click",addNote);
-$("noteInput").addEventListener("keydown",e=>{if(e.key==="Enter")addNote()});
-$("saveSettingsBtn").addEventListener("click",saveSettings);
-$("testConnectionBtn").addEventListener("click",testConnection);
-$("micBtn").addEventListener("click",toggleMic);
-$("speakToggle").addEventListener("click",()=>{settings.voice=settings.voice==="on"?"off":"on";save(STORE.settings,settings);$("speakToggle").textContent="🔊 Voice: "+(settings.voice==="on"?"ON":"OFF");$("voiceSelect").value=settings.voice});
-$("stopSpeakBtn").addEventListener("click",stopSpeak);
-$("photoInput").addEventListener("change",e=>{const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith("image/")){setStatus("कृपया image file चुनें",false);return}if(file.size>5*1024*1024){setStatus("तस्वीर 5 MB से छोटी रखें",false);e.target.value="";return}const reader=new FileReader();reader.onload=()=>{selectedPhoto=reader.result;$("photoPreview").src=selectedPhoto;$("photoPreview").style.display="block";$("clearPhotoBtn").hidden=false};reader.onerror=()=>setStatus("तस्वीर पढ़ी नहीं जा सकी",false);reader.readAsDataURL(file)});
-$("clearPhotoBtn").addEventListener("click",()=>{selectedPhoto=null;$("photoInput").value="";$("photoPreview").removeAttribute("src");$("photoPreview").style.display="none";$("clearPhotoBtn").hidden=true});
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>selectMode(b.dataset.mode)));
-$("speakToggle").textContent="🔊 Voice: "+(settings.voice==="on"?"ON":"OFF");
-$("languageLabel").textContent=languageLabel();
-renderMessages();renderNotes();setupRecognition();setStatus("MADHU AI तैयार है",null);
-})();
-</script>
-</body>
-</html>
+ notes.forEach(n=>{const div=document.createElement("div");div.className="item";const info=document.createElement("div");const b=document.createElement("b");b.textContent=(n.type==="task"?"☑ Task":"📝 Note")+" · "+n.text;const small=document.createElement("small");small.textContent=n.time||"";info.append(b,small);const del=document.createElement("button");del.textContent="×";del.title="Delete";del.onclick=()=>{notes=notes.filter(x=>x.id!==n.id);save(STORE
