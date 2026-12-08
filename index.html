@@ -30,89 +30,62 @@ h1{font:700 19px Georgia,serif;letter-spacing:2px;margin:0;color:var(--gold2)}.t
 <div class="app">
 <header>
   <div class="brand"><div class="logo">M</div><div><h1>MADHU AI</h1><div class="tag">YOUR PERSONAL AI ASSISTANT</div></div></div>
-  <div class="header-actions">
-    <button class="icon-btn" id="historyBtn" title="Chat History" aria-label="Chat History">◷</button>
-    <button class="icon-btn" id="settingsBtn" title="Settings" aria-label="Settings">⚙</button>
-  </div>
+  <div class="header-actions"><button class="icon-btn" id="historyBtn" title="Chat History" aria-label="Chat History">◷</button><button class="icon-btn" id="settingsBtn" title="Settings" aria-label="Settings">⚙</button></div>
 </header>
 <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">MADHU AI तैयार है</span><span style="margin-left:auto">Phase 1 · Personal</span></div>
 <nav class="tabs" aria-label="Assistant mode"><button class="tab active" data-mode="chat">✦ Chat Mode</button><button class="tab" data-mode="voice">🎙 Voice Mode</button></nav>
-
 <section id="chatView">
-  <div class="toolbar">
-    <button class="btn subtle" id="newChatBtn">＋ नया चैट</button>
-    <button class="btn subtle" id="speakToggle">🔊 Voice: ON</button>
-    <button class="btn subtle" id="stopSpeakBtn">■ आवाज़ रोकें</button>
-  </div>
+  <div class="toolbar"><button class="btn subtle" id="newChatBtn">＋ नया चैट</button><button class="btn subtle" id="speakToggle">🔊 Voice: ON</button><button class="btn subtle" id="stopSpeakBtn">■ आवाज़ रोकें</button></div>
   <div class="chat-shell">
     <div class="chat-head"><div><strong>बातचीत</strong><br><small id="chatSub">MADHU AI से कुछ भी पूछें</small></div><small id="languageLabel">हिंदी</small></div>
-    <div id="messages" aria-live="polite"><div class="welcome"><div class="big-m">M</div><h2>नमस्कार! मैं MADHU AI हूँ</h2><p>आपका Personal AI Assistant। हिंदी या English में अपना सवाल लिखें या बोलें।</p></div></div>
-    <div id="typing" class="typing hidden">MADHU AI जवाब तैयार कर रहा है…</div>
+    <div id="messages" aria-live="polite"></div><div id="typing" class="typing hidden">MADHU AI जवाब तैयार कर रहा है…</div>
     <div class="composer">
-      <div class="attach-row">
-        <label for="photoInput">📷 Camera / Gallery</label><input id="photoInput" type="file" accept="image/*" capture="environment" hidden>
-        <img id="photoPreview" alt="Selected photo preview"><button class="btn subtle" id="clearPhotoBtn" hidden>फोटो हटाएँ</button>
-        <button class="btn subtle" id="micBtn">🎙 बोलें</button>
-      </div>
+      <div class="attach-row"><label for="photoInput">📷 Camera / Gallery</label><input id="photoInput" type="file" accept="image/*" capture="environment" hidden><img id="photoPreview" alt="Selected photo preview"><button class="btn subtle" id="clearPhotoBtn" hidden>फोटो हटाएँ</button><button class="btn subtle" id="micBtn">🎙 बोलें</button></div>
       <div class="input-row"><textarea id="messageInput" placeholder="यहाँ अपना संदेश लिखें…" rows="1"></textarea><button class="send" id="sendBtn" aria-label="Send">➤</button></div>
       <div class="hint">Enter = Send · Shift + Enter = नई लाइन · AI के लिए इंटरनेट जरूरी है</div>
     </div>
   </div>
 </section>
-
-<section id="historyView" class="panel hidden">
-  <h3>Chat History</h3><div id="historyList" class="list"></div>
-  <div class="toolbar"><button class="btn subtle" id="backFromHistory">वापस चैट पर जाएँ</button><button class="btn danger" id="clearHistoryBtn">सभी History मिटाएँ</button></div>
-</section>
-
-<section id="notesView" class="panel">
-  <h3>📝 Notes और Tasks</h3>
-  <div class="grid2"><div class="field"><label for="noteInput">नया Note / Task</label><input id="noteInput" placeholder="अपना नोट या काम लिखें"></div><div class="field"><label for="noteType">प्रकार</label><select id="noteType"><option value="note">Note</option><option value="task">Task</option></select></div></div>
-  <button class="btn primary" id="addNoteBtn">＋ सेव करें</button><div id="notesList" class="list" style="margin-top:12px"></div>
-</section>
-
+<section id="historyView" class="panel hidden"><h3>Chat History</h3><div id="historyList" class="list"></div><div class="toolbar"><button class="btn subtle" id="backFromHistory">वापस चैट पर जाएँ</button><button class="btn danger" id="clearHistoryBtn">सभी History मिटाएँ</button></div></section>
+<section id="notesView" class="panel"><h3>📝 Notes और Tasks</h3><div class="grid2"><div class="field"><label for="noteInput">नया Note / Task</label><input id="noteInput" placeholder="अपना नोट या काम लिखें"></div><div class="field"><label for="noteType">प्रकार</label><select id="noteType"><option value="note">Note</option><option value="task">Task</option></select></div></div><button class="btn primary" id="addNoteBtn">＋ सेव करें</button><div id="notesList" class="list" style="margin-top:12px"></div></section>
 <section id="settingsView" class="panel hidden">
   <h3>⚙ MADHU AI Settings</h3>
   <div class="notice"><b>सुरक्षा:</b> Gemini API Key इस HTML में न डालें। API Key Cloudflare Worker के Secret में ही सुरक्षित रखें।</div>
   <div class="field"><label for="apiUrl">Cloudflare Worker URL</label><input id="apiUrl" type="url" placeholder="https://your-worker.workers.dev"></div>
-  <div class="grid2">
-    <div class="field"><label for="language">भाषा</label><select id="language"><option value="hi-IN">हिंदी</option><option value="en-US">English</option><option value="auto">Auto / मिश्रित</option></select></div>
-    <div class="field"><label for="voiceSelect">Voice Output</label><select id="voiceSelect"><option value="on">ON</option><option value="off">OFF</option></select></div>
-  </div>
+  <div class="grid2"><div class="field"><label for="language">भाषा</label><select id="language"><option value="hi-IN">हिंदी</option><option value="en-US">English</option><option value="auto">Auto / मिश्रित</option></select></div><div class="field"><label for="voiceSelect">Voice Output</label><select id="voiceSelect"><option value="on">ON</option><option value="off">OFF</option></select></div></div>
   <div class="field"><label for="assistantName">Assistant का नाम</label><input id="assistantName" value="MADHU AI"></div>
   <div class="toolbar"><button class="btn primary" id="saveSettingsBtn">Settings सेव करें</button><button class="btn subtle" id="testConnectionBtn">कनेक्शन जाँचें</button><button class="btn subtle" id="backFromSettings">वापस</button></div>
   <div id="settingsMessage" class="hint"></div>
-  <div class="notice" style="margin-top:12px"><b>Phase 1:</b> यह व्यक्तिगत संस्करण है। इसमें Gmail / Mobile Login नहीं रखा गया है। आपकी चैट और Notes इसी डिवाइस के ब्राउज़र में सेव होते हैं।</div>
+  <div class="notice" style="margin-top:12px"><b>Phase 1:</b> व्यक्तिगत संस्करण। Gmail / Mobile Login नहीं है। चैट और Notes इसी डिवाइस के ब्राउज़र में सेव होते हैं।</div>
 </section>
 <div class="footer">MADHU AI · Royal Black & Gold · Personal Assistant</div>
 </div>
-
 <script>
 (() => {
 "use strict";
-const $ = id => document.getElementById(id);
-const STORE={settings:"madhu_ai_settings_v1",history:"madhu_ai_history_v1",notes:"madhu_ai_notes_v1",current:"madhu_ai_current_v1"};
-const defaults={apiUrl:"https://madhu-ai-api.ymahu613.workers.dev",language:"hi-IN",voice:"on",assistantName:"MADHU AI"};
-function read(key,fallback){try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):fallback}catch{return fallback}}
-function save(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){console.warn("Storage unavailable",e);return false}}
+const $=id=>document.getElementById(id);
+const STORE={settings:"madhu_ai_settings_v2",history:"madhu_ai_history_v2",notes:"madhu_ai_notes_v2",current:"madhu_ai_current_v2"};
+const defaults={apiUrl:"",language:"hi-IN",voice:"on",assistantName:"MADHU AI"};
+function read(k,f){try{const x=localStorage.getItem(k);return x?JSON.parse(x):f}catch{return f}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
 let settings={...defaults,...read(STORE.settings,{})};
 let history=read(STORE.history,[]),notes=read(STORE.notes,[]),messages=read(STORE.current,[]);
 let selectedPhoto=null,recognition=null,listening=false,busy=false,currentMode="chat";
-function setStatus(text,online=null){$("statusText").textContent=text;if(online!==null)$("statusDot").classList.toggle("online",!!online)}
+function setStatus(t,online=null){$("statusText").textContent=t;if(online!==null)$("statusDot").classList.toggle("online",!!online)}
 function showOnly(id){["chatView","historyView","settingsView"].forEach(x=>$(x).classList.toggle("hidden",x!==id));$("notesView").classList.toggle("hidden",id!=="chatView")}
-function persistCurrent(){save(STORE.current,messages)}
+function persist(){save(STORE.current,messages)}
 function languageLabel(){return settings.language==="en-US"?"English":settings.language==="auto"?"Auto":"हिंदी"}
 function renderMessages(){
  const root=$("messages");root.replaceChildren();
  if(!messages.length){const w=document.createElement("div");w.className="welcome";w.innerHTML='<div class="big-m">M</div><h2>नमस्कार! मैं MADHU AI हूँ</h2><p>आपका Personal AI Assistant। हिंदी या English में अपना सवाल लिखें या बोलें।</p>';root.append(w);return}
- messages.forEach(m=>{const div=document.createElement("div");div.className="bubble "+(m.role==="user"?"user":"ai");const who=document.createElement("span");who.className="who";who.textContent=m.role==="user"?"आप":settings.assistantName;const body=document.createElement("div");body.textContent=m.text||"";div.append(who,body);if(m.photo){const img=document.createElement("img");img.src=m.photo;img.alt="Attached image";div.append(img)}root.append(div)});
+ messages.forEach(m=>{const d=document.createElement("div");d.className="bubble "+(m.role==="user"?"user":"ai");const who=document.createElement("span");who.className="who";who.textContent=m.role==="user"?"आप":settings.assistantName;const body=document.createElement("div");body.textContent=m.text||"";d.append(who,body);if(m.photo){const im=document.createElement("img");im.src=m.photo;im.alt="Attached image";d.append(im)}root.append(d)});
  root.scrollTop=root.scrollHeight;
 }
-function addMessage(role,text,photo=null){messages.push({role,text:String(text||""),photo,time:Date.now()});persistCurrent();renderMessages()}
+function addMessage(role,text,photo=null){messages.push({role,text:String(text||""),photo,time:Date.now()});persist();renderMessages()}
 function saveHistory(){if(!messages.length)return;const first=messages.find(m=>m.role==="user");history.unshift({id:Date.now(),title:(first?.text||"फोटो बातचीत").slice(0,42),messages:messages.map(m=>({...m})),time:new Date().toLocaleString("hi-IN")});history=history.slice(0,40);save(STORE.history,history)}
-function newChat(){if(messages.length)saveHistory();messages=[];persistCurrent();renderMessages();$("messageInput").focus()}
+function newChat(){if(messages.length)saveHistory();messages=[];persist();renderMessages();$("messageInput").focus()}
 function outputLang(){return settings.language==="en-US"?"en-US":"hi-IN"}
-function speak(text){if(settings.voice==="off"||!("speechSynthesis"in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=outputLang();u.rate=1;window.speechSynthesis.speak(u)}
+function speak(text){if(settings.voice==="off"||!("speechSynthesis"in window))return;stopSpeak();const u=new SpeechSynthesisUtterance(text);u.lang=outputLang();u.rate=1;window.speechSynthesis.speak(u)}
 function stopSpeak(){if("speechSynthesis"in window)window.speechSynthesis.cancel()}
 function setupRecognition(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -126,37 +99,34 @@ function setupRecognition(){
 }
 function toggleMic(){if(!recognition)setupRecognition();if(!recognition){setStatus("इस ब्राउज़र में Voice Input उपलब्ध नहीं",false);return}recognition.lang=outputLang();try{if(listening)recognition.stop();else recognition.start()}catch(e){setStatus("माइक्रोफोन शुरू नहीं हो पाया",false)}}
 function finish(){$("typing").classList.add("hidden");busy=false;$("sendBtn").disabled=false}
-function extractAnswer(data){
- if(typeof data==="string")return data;
- return data?.reply||data?.response||data?.text||data?.message||data?.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("\n")||"";
-}
+function extractAnswer(d){if(typeof d==="string")return d;return d?.reply||d?.response||d?.text||d?.message||""}
 async function sendMessage(){
  const text=$("messageInput").value.trim();if((!text&&!selectedPhoto)||busy)return;
  const photo=selectedPhoto;$("messageInput").value="";selectedPhoto=null;$("photoPreview").removeAttribute("src");$("photoPreview").style.display="none";$("clearPhotoBtn").hidden=true;
+ const prior=messages.filter(m=>m.role==="user"||m.role==="assistant").slice(-10).map(m=>({role:m.role==="assistant"?"model":"user",text:m.text||"कृपया संलग्न तस्वीर देखें।"}));
  addMessage("user",text,photo);$("typing").classList.remove("hidden");busy=true;$("sendBtn").disabled=true;
  const endpoint=(settings.apiUrl||"").trim().replace(/\/+$/,"");
- if(!endpoint){addMessage("assistant","Settings में Cloudflare Worker URL डालें।");finish();return}
+ if(!endpoint){addMessage("assistant","पहले Settings में अपना Cloudflare Worker URL डालें।");finish();return}
  try{
-  const prior=messages.slice(0,-1).filter(m=>m.role==="user"||m.role==="assistant").slice(-10).map(m=>({role:m.role==="assistant"?"model":"user",parts:[{text:m.text||"कृपया संलग्न तस्वीर देखें।"}]}));
-  const payload={message:text,history:prior,language:settings.language};
-  if(photo)payload.image=photo;
-  const response=await fetch(endpoint+"/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
-  const raw=await response.text();let data={};try{data=raw?JSON.parse(raw):{}}catch{data={message:raw}}
+  const payload={message:text,history:prior,language:settings.language};if(photo)payload.image=photo;
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),60000);
+  let response;try{response=await fetch(endpoint+"/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:controller.signal})}finally{clearTimeout(timeout)}
+  const raw=await response.text();let data={};try{data=raw?JSON.parse(raw):{}}catch{data={error:raw}}
   if(!response.ok)throw new Error(data.error||data.message||("Server Error "+response.status));
-  const answer=extractAnswer(data);if(!answer)throw new Error("Worker से जवाब नहीं मिला। Worker के /chat response में reply या response या text होना चाहिए।");
+  const answer=extractAnswer(data);if(!answer)throw new Error("Worker से खाली जवाब मिला।");
   addMessage("assistant",answer);speak(answer);setStatus("AI सर्वर से कनेक्शन उपलब्ध",true);
- }catch(err){addMessage("assistant","कनेक्शन में समस्या आई: "+(err.message||"अज्ञात त्रुटि")+"\n\nजाँचें: इंटरनेट, Worker URL, /chat endpoint और Worker में CORS अनुमति।");setStatus("AI सर्वर से कनेक्शन नहीं हो पाया",false)}
+ }catch(err){const msg=err.name==="AbortError"?"सर्वर ने समय पर जवाब नहीं दिया।":(err.message||"अज्ञात त्रुटि");addMessage("assistant","कनेक्शन में समस्या: "+msg+"\n\nWorker URL और Cloudflare Worker deployment जाँचें।");setStatus("AI सर्वर से कनेक्शन नहीं हो पाया",false)}
  finally{finish()}
 }
 function renderHistory(){
  const root=$("historyList");root.replaceChildren();
  if(!history.length){const n=document.createElement("div");n.className="notice";n.textContent="अभी कोई पुरानी बातचीत सेव नहीं है।";root.append(n);return}
- history.forEach(h=>{const div=document.createElement("div");div.className="item";const info=document.createElement("div");const title=document.createElement("b");title.textContent=h.title||"बातचीत";const time=document.createElement("small");time.textContent=h.time||"";info.append(title,time);const actions=document.createElement("div");const open=document.createElement("button");open.className="btn subtle";open.textContent="खोलें";open.style.color="var(--gold2)";open.onclick=()=>{messages=Array.isArray(h.messages)?h.messages:[];persistCurrent();renderMessages();showOnly("chatView")};const del=document.createElement("button");del.textContent="×";del.title="Delete";del.onclick=()=>{history=history.filter(x=>x.id!==h.id);save(STORE.history,history);renderHistory()};actions.append(open,del);div.append(info,actions);root.append(div)})
+ history.forEach(h=>{const d=document.createElement("div");d.className="item";const info=document.createElement("div"),b=document.createElement("b"),s=document.createElement("small");b.textContent=h.title||"बातचीत";s.textContent=h.time||"";info.append(b,s);const actions=document.createElement("div"),open=document.createElement("button"),del=document.createElement("button");open.className="btn subtle";open.textContent="खोलें";open.onclick=()=>{messages=Array.isArray(h.messages)?h.messages:[];persist();renderMessages();showOnly("chatView")};del.textContent="×";del.onclick=()=>{history=history.filter(x=>x.id!==h.id);save(STORE.history,history);renderHistory()};actions.append(open,del);d.append(info,actions);root.append(d)})
 }
 function renderNotes(){
  const root=$("notesList");root.replaceChildren();
  if(!notes.length){const n=document.createElement("div");n.className="notice";n.textContent="आपके Notes और Tasks यहाँ दिखाई देंगे।";root.append(n);return}
- notes.forEach(n=>{const div=document.createElement("div");div.className="item";const info=document.createElement("div");const b=document.createElement("b");b.textContent=(n.type==="task"?"☑ Task":"📝 Note")+" · "+n.text;const small=document.createElement("small");small.textContent=n.time||"";info.append(b,small);const del=document.createElement("button");del.textContent="×";del.title="Delete";del.onclick=()=>{notes=notes.filter(x=>x.id!==n.id);save(STORE.notes,notes);renderNotes()};div.append(info,del);root.append(div)})
+ notes.forEach(n=>{const d=document.createElement("div");d.className="item";const info=document.createElement("div"),b=document.createElement("b"),s=document.createElement("small"),del=document.createElement("button");b.textContent=(n.type==="task"?"☑ Task":"📝 Note")+" · "+n.text;s.textContent=n.time||"";info.append(b,s);del.textContent="×";del.onclick=()=>{notes=notes.filter(x=>x.id!==n.id);save(STORE.notes,notes);renderNotes()};d.append(info,del);root.append(d)})
 }
 function addNote(){const text=$("noteInput").value.trim();if(!text)return;notes.unshift({id:Date.now(),text,type:$("noteType").value,time:new Date().toLocaleString("hi-IN")});save(STORE.notes,notes);$("noteInput").value="";renderNotes()}
 function fillSettings(){$("apiUrl").value=settings.apiUrl||"";$("language").value=settings.language||"hi-IN";$("voiceSelect").value=settings.voice||"on";$("assistantName").value=settings.assistantName||"MADHU AI";$("languageLabel").textContent=languageLabel()}
@@ -164,32 +134,10 @@ function saveSettings(){settings.apiUrl=$("apiUrl").value.trim();settings.langua
 async function testConnection(){
  const url=$("apiUrl").value.trim().replace(/\/+$/,"");$("settingsMessage").textContent="कनेक्शन जाँचा जा रहा है…";
  if(!url){$("settingsMessage").textContent="पहले Worker URL डालें।";return}
- try{const r=await fetch(url+"/health",{method:"GET"});if(!r.ok)throw new Error("HTTP "+r.status);$("settingsMessage").textContent="Worker का /health endpoint उपलब्ध है।";setStatus("Worker ऑनलाइन",true)}
- catch(e){$("settingsMessage").textContent="Health जाँच सफल नहीं हुई। यदि आपके Worker में /health route नहीं है, तो यह सामान्य है। असली जाँच के लिए एक छोटा Chat संदेश भेजें।";setStatus("Health endpoint की पुष्टि नहीं हुई",false)}
+ try{const r=await fetch(url+"/health");const d=await r.json().catch(()=>({}));if(!r.ok||!d.ok)throw new Error(d.error||"HTTP "+r.status);$("settingsMessage").textContent="सफलता! MADHU AI Worker ऑनलाइन है।";setStatus("Worker ऑनलाइन",true)}
+ catch(e){$("settingsMessage").textContent="कनेक्शन नहीं हुआ: "+e.message;setStatus("Worker से कनेक्शन नहीं हुआ",false)}
 }
-function selectMode(mode){currentMode=mode;document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));$("chatSub").textContent=mode==="voice"?"Voice Mode · बोलकर बातचीत करें":"MADHU AI से कुछ भी पूछें";if(mode==="voice"){setupRecognition();$("messageInput").placeholder="माइक दबाकर बोलें या यहाँ लिखें…"}else $("messageInput").placeholder="यहाँ अपना संदेश लिखें…"}
+function selectMode(mode){currentMode=mode;document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));$("chatSub").textContent=mode==="voice"?"Voice Mode · बोलकर बातचीत करें":"MADHU AI से कुछ भी पूछें";if(mode==="voice")toggleMic()}
 $("sendBtn").addEventListener("click",sendMessage);
 $("messageInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}});
-$("newChatBtn").addEventListener("click",newChat);
-$("historyBtn").addEventListener("click",()=>{renderHistory();showOnly("historyView")});
-$("settingsBtn").addEventListener("click",()=>{fillSettings();showOnly("settingsView")});
-$("backFromHistory").addEventListener("click",()=>showOnly("chatView"));
-$("backFromSettings").addEventListener("click",()=>showOnly("chatView"));
-$("clearHistoryBtn").addEventListener("click",()=>{if(confirm("क्या आप सभी Chat History मिटाना चाहते हैं?")){history=[];save(STORE.history,history);renderHistory()}});
-$("addNoteBtn").addEventListener("click",addNote);
-$("noteInput").addEventListener("keydown",e=>{if(e.key==="Enter")addNote()});
-$("saveSettingsBtn").addEventListener("click",saveSettings);
-$("testConnectionBtn").addEventListener("click",testConnection);
-$("micBtn").addEventListener("click",toggleMic);
-$("speakToggle").addEventListener("click",()=>{settings.voice=settings.voice==="on"?"off":"on";save(STORE.settings,settings);$("speakToggle").textContent="🔊 Voice: "+(settings.voice==="on"?"ON":"OFF");$("voiceSelect").value=settings.voice});
-$("stopSpeakBtn").addEventListener("click",stopSpeak);
-$("photoInput").addEventListener("change",e=>{const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith("image/")){setStatus("कृपया image file चुनें",false);return}if(file.size>5*1024*1024){setStatus("तस्वीर 5 MB से छोटी रखें",false);e.target.value="";return}const reader=new FileReader();reader.onload=()=>{selectedPhoto=reader.result;$("photoPreview").src=selectedPhoto;$("photoPreview").style.display="block";$("clearPhotoBtn").hidden=false};reader.onerror=()=>setStatus("तस्वीर पढ़ी नहीं जा सकी",false);reader.readAsDataURL(file)});
-$("clearPhotoBtn").addEventListener("click",()=>{selectedPhoto=null;$("photoInput").value="";$("photoPreview").removeAttribute("src");$("photoPreview").style.display="none";$("clearPhotoBtn").hidden=true});
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>selectMode(b.dataset.mode)));
-$("speakToggle").textContent="🔊 Voice: "+(settings.voice==="on"?"ON":"OFF");
-$("languageLabel").textContent=languageLabel();
-renderMessages();renderNotes();setupRecognition();setStatus("MADHU AI तैयार है",null);
-})();
-</script>
-</body>
-</html>
+$("newChatBtn").addEventListener("click",newCha
