@@ -4,357 +4,339 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090909">
-<title>MADHU AI</title>
+<meta name="theme-color" content="#080808">
+<title>MADHU AI - Your Personal AI</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-
 :root{
- --bg:#080808;
- --panel:#111111;
- --gold:#d6ad58;
- --gold2:#f5d58a;
- --text:#f5f1e8;
- --muted:#999184;
- --line:#49391e;
+  --bg:#080808;
+  --panel:#121212;
+  --panel2:#191919;
+  --gold:#d8b15e;
+  --gold2:#f6dc9a;
+  --text:#f5f1e8;
+  --muted:#999184;
+  --border:#44351d;
+  --green:#65d18a;
 }
-
+*{box-sizing:border-box;margin:0;padding:0}
 body{
- background:var(--bg);
- color:var(--text);
- font-family:Arial,sans-serif;
- min-height:100vh;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,"Noto Sans Devanagari",sans-serif;
+  min-height:100vh;
 }
-
+button,textarea{font:inherit}
+button{cursor:pointer}
 .app{
- display:flex;
- min-height:100vh;
- max-width:1500px;
- margin:auto;
+  display:flex;
+  min-height:100vh;
+  max-width:1600px;
+  margin:auto;
 }
-
 .sidebar{
- width:260px;
- background:#0e0e0e;
- border-right:1px solid var(--line);
- padding:22px 16px;
- display:flex;
- flex-direction:column;
- gap:20px;
+  width:260px;
+  background:#0d0d0d;
+  border-right:1px solid var(--border);
+  padding:20px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:17px;
+  flex-shrink:0;
 }
-
 .logo{
- font-size:27px;
- font-weight:900;
- letter-spacing:2px;
- color:var(--gold2);
- text-align:center;
- padding:15px 0;
+  color:var(--gold2);
+  font-size:27px;
+  font-weight:900;
+  letter-spacing:2px;
+  text-align:center;
+  padding:16px 0;
 }
-
 .logo small{
- display:block;
- font-size:9px;
- letter-spacing:4px;
- color:var(--muted);
- margin-top:7px;
+  display:block;
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:4px;
+  margin-top:8px;
 }
-
-.newchat,.navbtn{
- background:#191919;
- border:1px solid var(--line);
- color:var(--text);
- padding:13px;
- border-radius:12px;
- cursor:pointer;
- text-align:left;
- width:100%;
- font-size:14px;
-}
-
 .newchat{
- background:linear-gradient(120deg,#d6ad58,#8b6326);
- color:#090909;
- font-weight:bold;
- text-align:center;
+  border:0;
+  border-radius:12px;
+  padding:14px;
+  color:#111;
+  background:linear-gradient(120deg,var(--gold2),#a8792e);
+  font-weight:bold;
 }
-
+.navbtn{
+  border:1px solid var(--border);
+  background:#171717;
+  color:#ddd;
+  padding:13px;
+  text-align:left;
+  border-radius:11px;
+}
 .navbtn.active{
- border-color:var(--gold);
- color:var(--gold2);
+  color:var(--gold2);
+  border-color:var(--gold);
 }
-
-.history{
- color:var(--muted);
- font-size:12px;
- margin-top:10px;
+.history-title{
+  color:var(--muted);
+  font-size:11px;
+  margin-top:12px;
 }
-
 .history-item{
- padding:10px;
- border-radius:8px;
- font-size:13px;
- cursor:pointer;
- overflow:hidden;
- text-overflow:ellipsis;
- white-space:nowrap;
+  padding:11px;
+  border-radius:9px;
+  font-size:13px;
+  cursor:pointer;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
 }
-
-.history-item:hover{background:#202020}
-
+.history-item:hover{background:#252525}
 .profile{
- margin-top:auto;
- padding:13px;
- border:1px solid var(--line);
- border-radius:12px;
- font-size:13px;
- color:var(--gold2);
+  margin-top:auto;
+  border:1px solid var(--border);
+  padding:14px;
+  border-radius:12px;
+  color:var(--gold2);
+  font-size:13px;
 }
-
+.profile small{
+  display:block;
+  color:var(--muted);
+  margin-top:5px;
+}
 .main{
- flex:1;
- display:flex;
- flex-direction:column;
- min-width:0;
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  height:100vh;
 }
-
 .topbar{
- height:70px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- padding:0 25px;
- border-bottom:1px solid #28231a;
+  height:65px;
+  flex-shrink:0;
+  border-bottom:1px solid #292319;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 22px;
 }
-
 .topbar h2{
- color:var(--gold2);
- font-size:17px;
+  color:var(--gold2);
+  font-size:19px;
 }
-
 .status{
- color:#75c98d;
- font-size:11px;
+  color:var(--green);
+  font-size:11px;
 }
-
 .content{
- flex:1;
- width:100%;
- max-width:950px;
- margin:auto;
- padding:35px 22px 20px;
- display:flex;
- flex-direction:column;
+  flex:1;
+  width:100%;
+  max-width:950px;
+  margin:auto;
+  padding:25px 20px 12px;
+  display:flex;
+  flex-direction:column;
+  min-height:0;
 }
-
 .welcome{
- text-align:center;
- margin:auto auto 30px;
+  text-align:center;
+  margin:auto 0;
 }
-
 .orb{
- width:100px;
- height:100px;
- margin:0 auto 22px;
- border-radius:50%;
- background:radial-gradient(circle at 35% 30%,#ffe9a9,#b58331 45%,#241807 75%);
- box-shadow:0 0 45px #b5833155;
- display:grid;
- place-items:center;
- font-size:38px;
- color:#160e03;
+  height:105px;
+  width:105px;
+  margin:0 auto 22px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:#180f04;
+  font-size:44px;
+  font-weight:900;
+  background:radial-gradient(circle at 35% 30%,#fff0b7,#c2943e 50%,#33200b 85%);
+  box-shadow:0 0 45px #c2934055;
 }
-
 .welcome h1{
- font-size:30px;
- color:var(--gold2);
- margin-bottom:10px;
+  font-size:29px;
+  color:var(--gold2);
+  margin-bottom:12px;
 }
-
 .welcome p{
- color:var(--muted);
- font-size:14px;
- line-height:1.6;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.8;
 }
-
 .suggestions{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:10px;
- margin:20px 0;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin:25px auto;
+  max-width:600px;
 }
-
 .suggestion{
- border:1px solid var(--line);
- background:#121212;
- color:#ddd2bb;
- padding:15px;
- border-radius:12px;
- cursor:pointer;
- font-size:13px;
- text-align:left;
+  background:#151515;
+  border:1px solid var(--border);
+  color:#e7d9bc;
+  padding:15px;
+  border-radius:12px;
+  text-align:left;
+  font-size:13px;
 }
-
-.suggestion:hover{
- border-color:var(--gold);
-}
-
+.suggestion:hover{border-color:var(--gold)}
 .messages{
- display:flex;
- flex-direction:column;
- gap:18px;
- margin-bottom:20px;
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:17px;
+  padding:10px 0 22px;
 }
-
 .message{
- max-width:85%;
- padding:14px 17px;
- border-radius:15px;
- line-height:1.6;
- font-size:14px;
- white-space:pre-wrap;
- overflow-wrap:anywhere;
+  max-width:88%;
+  padding:15px;
+  border-radius:16px;
+  font-size:15px;
+  line-height:1.8;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
 }
-
 .user{
- align-self:flex-end;
- background:#3b2c17;
- border:1px solid #72542b;
+  align-self:flex-end;
+  background:#392b18;
+  border:1px solid #76582c;
 }
-
 .ai{
- align-self:flex-start;
- background:#171717;
- border:1px solid #393025;
+  align-self:flex-start;
+  background:#171717;
+  border:1px solid #393025;
 }
-
 .msglabel{
- display:block;
- color:var(--gold2);
- font-size:10px;
- margin-bottom:7px;
- letter-spacing:1px;
+  display:block;
+  color:var(--gold2);
+  font-size:10px;
+  letter-spacing:1px;
+  margin-bottom:8px;
 }
-
+.msgactions{
+  display:flex;
+  gap:8px;
+  margin-top:12px;
+  flex-wrap:wrap;
+}
+.mini{
+  border:1px solid var(--border);
+  border-radius:20px;
+  background:#202020;
+  color:var(--gold2);
+  padding:7px 12px;
+  font-size:11px;
+}
 .input-area{
- margin-top:auto;
- padding:15px 0 10px;
+  flex-shrink:0;
+  padding-top:10px;
 }
-
 .modebar{
- display:flex;
- gap:8px;
- margin-bottom:12px;
+  display:flex;
+  gap:9px;
+  margin-bottom:12px;
 }
-
 .mode{
- border:1px solid var(--line);
- background:#151515;
- color:#b9ae99;
- padding:9px 15px;
- border-radius:20px;
- font-size:12px;
- cursor:pointer;
+  background:#171717;
+  color:#c8bda8;
+  border:1px solid var(--border);
+  padding:10px 16px;
+  border-radius:25px;
+  font-size:13px;
 }
-
 .mode.active{
- background:#d6ad58;
- color:#090909;
- font-weight:bold;
+  background:var(--gold);
+  color:#111;
+  font-weight:bold;
 }
-
 .inputbox{
- display:flex;
- align-items:flex-end;
- gap:8px;
- background:#151515;
- border:1px solid #514024;
- border-radius:17px;
- padding:10px;
+  display:flex;
+  gap:9px;
+  align-items:flex-end;
+  padding:10px;
+  background:#151515;
+  border:1px solid #514024;
+  border-radius:18px;
 }
-
 textarea{
- flex:1;
- background:transparent;
- border:0;
- outline:0;
- resize:none;
- color:white;
- min-height:43px;
- max-height:130px;
- padding:12px 5px;
- font-size:14px;
- font-family:inherit;
+  flex:1;
+  min-width:0;
+  min-height:44px;
+  max-height:140px;
+  resize:none;
+  outline:none;
+  border:0;
+  background:transparent;
+  color:white;
+  padding:12px 5px;
+  font-size:15px;
 }
-
 textarea::placeholder{color:#777}
-
 .action{
- width:43px;
- height:43px;
- flex-shrink:0;
- border:1px solid var(--line);
- background:#222;
- color:var(--gold2);
- border-radius:12px;
- font-size:18px;
- cursor:pointer;
+  width:44px;
+  height:44px;
+  flex-shrink:0;
+  border:1px solid var(--border);
+  background:#222;
+  color:var(--gold2);
+  border-radius:12px;
+  font-size:18px;
 }
-
 .send{
- background:linear-gradient(135deg,#f5d58a,#a8792e);
- color:#090909;
- border:0;
+  background:linear-gradient(130deg,#f6dc9a,#b17e2d);
+  color:#111;
+  border:0;
 }
-
-.action:disabled{opacity:.4}
-
 .footer{
- text-align:center;
- color:#777;
- font-size:10px;
- padding:10px 0;
+  text-align:center;
+  color:#777;
+  font-size:10px;
+  padding:12px 0 4px;
 }
-
-.mobilemenu{display:none}
-
 .voice-screen{
- display:none;
- text-align:center;
- margin:auto;
+  display:none;
+  margin:auto;
+  text-align:center;
 }
-
 .voice-screen h2{
- color:var(--gold2);
- margin:20px;
+  color:var(--gold2);
+  margin:15px;
 }
-
 .voice-circle{
- width:130px;
- height:130px;
- border-radius:50%;
- background:radial-gradient(circle,#f5d58a,#8b6326);
- border:4px solid #654a20;
- box-shadow:0 0 45px #d6ad5855;
- font-size:45px;
- cursor:pointer;
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  border:4px solid #765629;
+  background:radial-gradient(circle,#ffe7a2,#a8792e);
+  font-size:45px;
 }
-
 .voice-hint{
- color:var(--muted);
- margin:20px;
- font-size:13px;
+  color:var(--muted);
+  font-size:13px;
+  margin:20px;
 }
-
+.typing{
+  color:var(--gold2);
+  font-size:13px;
+  padding:10px;
+}
+.hidden{display:none!important}
 @media(max-width:700px){
- .sidebar{display:none}
- .mobilemenu{display:block}
- .topbar{padding:0 15px;height:60px}
- .content{padding:25px 15px 10px}
- .welcome h1{font-size:25px}
- .suggestions{grid-template-columns:1fr}
- .message{max-width:94%}
+  .sidebar{display:none}
+  .main{height:100dvh}
+  .topbar{height:60px;padding:0 13px}
+  .content{padding:18px 13px 8px}
+  .welcome h1{font-size:25px}
+  .suggestions{grid-template-columns:1fr}
+  .message{max-width:95%;font-size:14px}
+  .action{width:42px;height:42px}
 }
 </style>
 </head>
@@ -364,313 +346,619 @@ textarea::placeholder{color:#777}
 <div class="app">
 
 <aside class="sidebar">
- <div class="logo">
-  MADHU AI
-  <small>YOUR AI ASSISTANT</small>
- </div>
 
- <button class="newchat" onclick="newChat()">＋ New Chat</button>
-
- <button class="navbtn active" onclick="showChat()">✦ AI Chat</button>
- <button class="navbtn" onclick="showVoice()">◉ Voice Assistant</button>
-
- <div class="history">RECENT CHATS</div>
- <div id="history"></div>
-
- <div class="profile">
-  ◉ MADHU AI
-  <div style="font-size:10px;color:#999;margin-top:5px">
-   Personal Assistant · Phase 1
+  <div class="logo">
+    ✦ MADHU AI
+    <small>YOUR AI ASSISTANT</small>
   </div>
- </div>
+
+  <button class="newchat" onclick="newChat()">＋ New Chat</button>
+
+  <button class="navbtn active" id="sideChat" onclick="showChat()">
+    ✦ AI Chat
+  </button>
+
+  <button class="navbtn" id="sideVoice" onclick="showVoice()">
+    🎙 Voice Assistant
+  </button>
+
+  <div class="history-title">RECENT CHATS</div>
+  <div id="history"></div>
+
+  <div class="profile">
+    ◉ MADHU AI
+    <small>Gemini AI Connected</small>
+    <small>Royal Edition</small>
+  </div>
+
 </aside>
 
 <main class="main">
 
- <header class="topbar">
-  <button class="action mobilemenu" onclick="newChat()">＋</button>
+<header class="topbar">
   <h2>✦ MADHU AI</h2>
-  <div class="status">● ONLINE</div>
- </header>
+  <div class="status" id="status">● CONNECTING</div>
+</header>
 
- <section class="content">
+<section class="content">
 
   <div class="welcome" id="welcome">
-   <div class="orb">M</div>
-   <h1>नमस्कार! MADHU AI</h1>
-   <p>आपका अपना AI Assistant।<br>
-   आज मैं आपकी क्या मदद कर सकता हूँ?</p>
+    <div class="orb">M</div>
+    <h1>नमस्कार! MADHU AI</h1>
+    <p>
+      आपका अपना स्मार्ट AI Assistant।<br>
+      आज मैं आपकी क्या मदद कर सकता हूँ?
+    </p>
+
+    <div class="suggestions">
+      <button class="suggestion"
+      onclick="ask('मेरे लिए एक सुंदर गोंडी गाना लिखिए')">
+      🎵 गोंडी गाना लिखें
+      </button>
+
+      <button class="suggestion"
+      onclick="ask('मेरे YouTube चैनल के लिए SEO तैयार करें')">
+      ▶ YouTube SEO
+      </button>
+
+      <button class="suggestion"
+      onclick="ask('एक सिनेमैटिक वीडियो स्क्रिप्ट लिखें')">
+      🎬 वीडियो स्क्रिप्ट
+      </button>
+
+      <button class="suggestion"
+      onclick="ask('एक शानदार Instagram कैप्शन लिखें')">
+      📱 Instagram Caption
+      </button>
+    </div>
   </div>
 
-  <div class="messages" id="messages"></div>
+  <div class="messages hidden" id="messages"></div>
 
   <div class="voice-screen" id="voiceScreen">
-   <div class="orb">M</div>
-   <h2>Voice Assistant</h2>
-   <button class="voice-circle" onclick="startVoice()">🎙</button>
-   <div class="voice-hint" id="voiceHint">
-    बोलने के लिए माइक दबाएँ
-   </div>
+    <div class="orb">M</div>
+    <h2>MADHU AI Voice</h2>
+    <button class="voice-circle" onclick="startVoice()">🎙</button>
+    <div class="voice-hint" id="voiceHint">
+      बोलने के लिए माइक दबाएँ
+    </div>
+    <button class="mode" onclick="stopVoice()">■ Stop</button>
   </div>
 
   <div class="input-area" id="inputArea">
 
-   <div class="modebar">
-    <button class="mode active" id="chatMode" onclick="showChat()">
-     ✦ Chat Mode
-    </button>
-    <button class="mode" id="voiceMode" onclick="showVoice()">
-     🎙 Voice Mode
-    </button>
-   </div>
+    <div class="modebar">
+      <button class="mode active" id="chatMode" onclick="showChat()">
+        ✦ Chat Mode
+      </button>
+      <button class="mode" id="voiceMode" onclick="showVoice()">
+        🎙 Voice Mode
+      </button>
+    </div>
 
-   <div class="inputbox">
-    <textarea id="prompt" placeholder="MADHU AI से कुछ पूछें..."
-    rows="1" onkeydown="handleKey(event)"></textarea>
+    <div class="inputbox">
 
-    <button class="action" onclick="startVoice()">🎙</button>
-    <button class="action send" onclick="sendMessage()">➤</button>
-   </div>
+      <textarea id="prompt"
+      rows="1"
+      placeholder="MADHU AI से कुछ पूछें..."
+      oninput="resizeInput(this)"
+      onkeydown="handleKey(event)"></textarea>
 
-   <div class="footer">
-    MADHU AI · Your Personal AI Assistant
-   </div>
+      <button class="action" onclick="startVoice()">🎙</button>
+
+      <button class="action send" id="sendBtn" onclick="sendMessage()">
+        ➤
+      </button>
+
+    </div>
+
+    <div class="footer">
+      MADHU AI · Powered by Gemini · Royal Edition
+    </div>
+
   </div>
 
- </section>
+</section>
 </main>
 </div>
 
 <script>
+
+// ====================================
+// MADHU AI CONFIGURATION
+// ====================================
+
+const API_URL =
+"https://madhu-ai-api.ymahu613.workers.dev/chat";
+
+const STATUS_URL =
+"https://madhu-ai-api.ymahu613.workers.dev/";
+
+const STORAGE_KEY = "MADHU_AI_HISTORY_V2";
+
+let currentChat = [];
+let chatData = [];
+let chatId = null;
+let recognition = null;
+let listening = false;
+let busy = false;
+
 const messages = document.getElementById("messages");
 const welcome = document.getElementById("welcome");
 const promptBox = document.getElementById("prompt");
 const voiceScreen = document.getElementById("voiceScreen");
 const inputArea = document.getElementById("inputArea");
+const statusText = document.getElementById("status");
 
-let chatData = [];
-let currentChat = [];
-let listening = false;
+// ====================================
+// BACKEND CONNECTION TEST
+// ====================================
+
+async function checkBackend(){
+
+  try{
+
+    const res = await fetch(STATUS_URL);
+    const data = await res.json();
+
+    if(data.status === "online"){
+      statusText.textContent = "● ONLINE";
+    }else{
+      statusText.textContent = "● CHECK CONNECTION";
+    }
+
+  }catch(error){
+
+    statusText.textContent = "● OFFLINE";
+    console.log("Backend status:",error);
+
+  }
+}
+
+// ====================================
+// CHAT INTERFACE
+// ====================================
 
 function showChat(){
- voiceScreen.style.display="none";
- welcome.style.display=currentChat.length?"none":"block";
- messages.style.display="flex";
- inputArea.style.display="block";
- document.getElementById("chatMode").classList.add("active");
- document.getElementById("voiceMode").classList.remove("active");
+
+  voiceScreen.style.display="none";
+  messages.classList.toggle("hidden",currentChat.length===0);
+  welcome.style.display=currentChat.length ? "none":"block";
+  inputArea.style.display="block";
+
+  document.getElementById("chatMode").classList.add("active");
+  document.getElementById("voiceMode").classList.remove("active");
+
+  document.getElementById("sideChat").classList.add("active");
+  document.getElementById("sideVoice").classList.remove("active");
+
 }
 
 function showVoice(){
- welcome.style.display="none";
- messages.style.display="none";
- voiceScreen.style.display="block";
- inputArea.style.display="block";
- document.getElementById("chatMode").classList.remove("active");
- document.getElementById("voiceMode").classList.add("active");
+
+  welcome.style.display="none";
+  messages.classList.add("hidden");
+  voiceScreen.style.display="block";
+  inputArea.style.display="block";
+
+  document.getElementById("chatMode").classList.remove("active");
+  document.getElementById("voiceMode").classList.add("active");
+
+  document.getElementById("sideChat").classList.remove("active");
+  document.getElementById("sideVoice").classList.add("active");
+
 }
 
-function addMessage(text,type){
- const box=document.createElement("div");
- box.className="message "+type;
+function resizeInput(el){
 
- const label=document.createElement("span");
- label.className="msglabel";
- label.textContent=type==="user"?"YOU":"MADHU AI";
+  el.style.height="auto";
+  el.style.height=Math.min(el.scrollHeight,140)+"px";
 
- const content=document.createElement("div");
- content.textContent=text;
-
- box.appendChild(label);
- box.appendChild(content);
-
- if(type==="ai"){
-  const speak=document.createElement("button");
-  speak.textContent="🔊 सुनें";
-  speak.className="mode";
-  speak.style.marginTop="10px";
-  speak.onclick=()=>speakText(text);
-  box.appendChild(speak);
- }
-
- messages.appendChild(box);
- welcome.style.display="none";
- messages.style.display="flex";
- box.scrollIntoView({behavior:"smooth",block:"end"});
-}
-
-function sendMessage(){
- const text=promptBox.value.trim();
- if(!text)return;
-
- promptBox.value="";
- currentChat.push({role:"user",text});
- addMessage(text,"user");
-
- const answer=demoReply(text);
- currentChat.push({role:"ai",text:answer});
-
- setTimeout(()=>{
-  addMessage(answer,"ai");
-  saveHistory();
- },400);
-}
-
-function demoReply(text){
- const t=text.toLowerCase();
-
- if(t.includes("नमस्ते")||t.includes("हेलो")||t.includes("hello"))
-  return "नमस्कार! मैं MADHU AI हूँ। बताइए, मैं आपकी क्या मदद कर सकता हूँ?";
-
- if(t.includes("नाम"))
-  return "मेरा नाम MADHU AI है। मैं आपका डिजिटल AI Assistant हूँ।";
-
- if(t.includes("गाना")||t.includes("सॉन्ग"))
-  return "मैं आपके लिए गोंडी, हल्बी और छत्तीसगढ़ी गीतों के आइडिया, बोल और स्क्रिप्ट तैयार करने में मदद कर सकता हूँ।";
-
- if(t.includes("समय")||t.includes("टाइम"))
-  return "सटीक समय जानने के लिए अपने मोबाइल की घड़ी देखें।";
-
- return "आपका सवाल मिल गया है!\n\nअभी MADHU AI का Demo Mode चालू है। वास्तविक AI जवाब पाने के लिए Phase 2 में AI API कनेक्शन जोड़ना होगा।";
 }
 
 function handleKey(e){
- if(e.key==="Enter"&&!e.shiftKey){
-  e.preventDefault();
-  sendMessage();
- }
+
+  if(e.key==="Enter"&&!e.shiftKey){
+    e.preventDefault();
+    sendMessage();
+  }
+
 }
 
-function startVoice(){
- const SpeechRecognition=
- window.SpeechRecognition||window.webkitSpeechRecognition;
+// ====================================
+// DISPLAY MESSAGE
+// ====================================
 
- if(!SpeechRecognition){
-  alert("आपके ब्राउज़र में Voice Recognition उपलब्ध नहीं है। Chrome में प्रयास करें।");
-  return;
- }
+function addMessage(text,type){
 
- if(listening)return;
+  const box=document.createElement("div");
+  box.className="message "+type;
 
- const recognition=new SpeechRecognition();
- recognition.lang="hi-IN";
- recognition.interimResults=false;
- recognition.continuous=false;
+  const label=document.createElement("span");
+  label.className="msglabel";
+  label.textContent=type==="user"?"YOU":"MADHU AI";
 
- listening=true;
- document.getElementById("voiceHint").textContent="सुन रहा हूँ... बोलिए";
+  const content=document.createElement("div");
+  content.textContent=text;
 
- recognition.onresult=function(e){
-  const text=e.results[0][0].transcript;
+  box.appendChild(label);
+  box.appendChild(content);
+
+  if(type==="ai"){
+
+    const actions=document.createElement("div");
+    actions.className="msgactions";
+
+    const speak=document.createElement("button");
+    speak.className="mini";
+    speak.textContent="🔊 सुनें";
+    speak.onclick=()=>speakText(text);
+
+    const copy=document.createElement("button");
+    copy.className="mini";
+    copy.textContent="📋 Copy";
+    copy.onclick=()=>{
+      if(navigator.clipboard){
+        navigator.clipboard.writeText(text);
+      }else{
+        alert("इस ब्राउज़र में Copy सुविधा उपलब्ध नहीं है।");
+      }
+    };
+
+    actions.appendChild(speak);
+    actions.appendChild(copy);
+    box.appendChild(actions);
+
+  }
+
+  messages.appendChild(box);
+
+  welcome.style.display="none";
+  messages.classList.remove("hidden");
+
+  messages.scrollTop=messages.scrollHeight;
+
+}
+
+// ====================================
+// SEND MESSAGE TO REAL GEMINI AI
+// ====================================
+
+async function sendMessage(){
+
+  const text=promptBox.value.trim();
+
+  if(!text || busy)return;
+
+  promptBox.value="";
+  resizeInput(promptBox);
+
+  currentChat.push({
+    role:"user",
+    text:text
+  });
+
+  addMessage(text,"user");
+
+  busy=true;
+
+  const sendBtn=document.getElementById("sendBtn");
+  sendBtn.disabled=true;
+  sendBtn.textContent="...";
+
+  const typing=document.createElement("div");
+  typing.className="typing";
+  typing.textContent="✦ MADHU AI जवाब तैयार कर रहा है...";
+  messages.appendChild(typing);
+
+  try{
+
+    const response=await fetch(API_URL,{
+
+      method:"POST",
+
+      headers:{
+        "Content-Type":"application/json"
+      },
+
+      body:JSON.stringify({
+        messages:currentChat.slice(-12)
+      })
+
+    });
+
+    const data=await response.json();
+
+    if(!response.ok){
+      throw new Error(
+        data.details || data.error || "AI connection failed"
+      );
+    }
+
+    if(!data.reply){
+      throw new Error("AI ने कोई जवाब नहीं दिया।");
+    }
+
+    typing.remove();
+
+    currentChat.push({
+      role:"ai",
+      text:data.reply
+    });
+
+    addMessage(data.reply,"ai");
+
+    saveHistory();
+
+  }catch(error){
+
+    typing.textContent=
+    "MADHU AI कनेक्शन में समस्या है: "+error.message;
+
+    console.error("MADHU AI Error:",error);
+
+  }finally{
+
+    busy=false;
+    sendBtn.disabled=false;
+    sendBtn.textContent="➤";
+
+  }
+
+}
+
+// ====================================
+// QUICK SUGGESTIONS
+// ====================================
+
+function ask(text){
+
   promptBox.value=text;
-  showChat();
   sendMessage();
- };
 
- recognition.onerror=function(){
-  document.getElementById("voiceHint").textContent="आवाज़ समझ नहीं आई। दोबारा प्रयास करें।";
- };
-
- recognition.onend=function(){
-  listening=false;
-  document.getElementById("voiceHint").textContent="बोलने के लिए माइक दबाएँ";
- };
-
- recognition.start();
 }
 
-function speakText(text){
- if(!("speechSynthesis" in window)){
-  alert("Voice Output उपलब्ध नहीं है।");
-  return;
- }
-
- speechSynthesis.cancel();
-
- const speech=new SpeechSynthesisUtterance(text);
- speech.lang="hi-IN";
- speech.rate=0.95;
- speech.pitch=1;
-
- speechSynthesis.speak(speech);
-}
+// ====================================
+// NEW CHAT
+// ====================================
 
 function newChat(){
- if(currentChat.length){
-  saveHistory();
- }
- currentChat=[];
- messages.innerHTML="";
- showChat();
- updateHistory();
+
+  if(currentChat.length){
+    saveHistory();
+  }
+
+  currentChat=[];
+  chatId=null;
+
+  messages.innerHTML="";
+  promptBox.value="";
+
+  showChat();
+
+}
+
+// ====================================
+// CHAT HISTORY
+// ====================================
+
+function loadData(){
+
+  try{
+
+    chatData=JSON.parse(
+      localStorage.getItem(STORAGE_KEY)||"[]"
+    );
+
+    if(!Array.isArray(chatData)){
+      chatData=[];
+    }
+
+  }catch(error){
+
+    chatData=[];
+
+  }
+
+  updateHistory();
+
 }
 
 function saveHistory(){
- if(!currentChat.length)return;
 
- const title=currentChat[0].text.substring(0,35);
+  if(!currentChat.length)return;
 
- const old=chatData.findIndex(c=>c.id===window.chatId);
+  if(!chatId){
+    chatId=Date.now();
+  }
 
- const item={
-  id:window.chatId||Date.now(),
-  title:title,
-  messages:currentChat
- };
+  const item={
+    id:chatId,
+    title:currentChat[0].text.substring(0,40),
+    messages:currentChat
+  };
 
- if(old>=0)chatData[old]=item;
- else chatData.unshift(item);
+  const index=chatData.findIndex(
+    c=>c.id===chatId
+  );
 
- window.chatId=item.id;
+  if(index>=0){
+    chatData[index]=item;
+  }else{
+    chatData.unshift(item);
+  }
 
- try{
-  localStorage.setItem("madhu_chats",JSON.stringify(chatData));
- }catch(e){
-  console.log("Storage unavailable");
- }
+  chatData=chatData.slice(0,30);
 
- updateHistory();
+  try{
+
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(chatData)
+    );
+
+  }catch(error){
+
+    console.log("History storage unavailable");
+
+  }
+
+  updateHistory();
+
 }
 
 function updateHistory(){
- const el=document.getElementById("history");
- el.innerHTML="";
 
- chatData.slice(0,10).forEach(item=>{
-  const div=document.createElement("div");
-  div.className="history-item";
-  div.textContent="▸ "+item.title;
-  div.onclick=()=>loadChat(item.id);
-  el.appendChild(div);
- });
+  const history=document.getElementById("history");
+  history.innerHTML="";
+
+  chatData.forEach(item=>{
+
+    const div=document.createElement("div");
+    div.className="history-item";
+    div.textContent="▸ "+item.title;
+
+    div.onclick=()=>loadChat(item.id);
+
+    history.appendChild(div);
+
+  });
+
 }
 
 function loadChat(id){
- const item=chatData.find(c=>c.id===id);
- if(!item)return;
 
- window.chatId=id;
- currentChat=[...item.messages];
- messages.innerHTML="";
+  const item=chatData.find(c=>c.id===id);
 
- currentChat.forEach(m=>{
-  addMessage(m.text,m.role);
- });
+  if(!item)return;
 
- showChat();
+  chatId=id;
+  currentChat=[...item.messages];
+
+  messages.innerHTML="";
+
+  currentChat.forEach(m=>{
+    addMessage(m.text,m.role);
+  });
+
+  showChat();
+
 }
 
-function loadData(){
- try{
-  chatData=JSON.parse(localStorage.getItem("madhu_chats")||"[]");
-  if(!Array.isArray(chatData))chatData=[];
- }catch(e){
-  chatData=[];
- }
- updateHistory();
+// ====================================
+// VOICE INPUT
+// ====================================
+
+function startVoice(){
+
+  const SpeechRecognition=
+  window.SpeechRecognition||
+  window.webkitSpeechRecognition;
+
+  if(!SpeechRecognition){
+
+    alert("Voice Recognition के लिए Chrome ब्राउज़र इस्तेमाल करें।");
+    return;
+
+  }
+
+  if(listening)return;
+
+  recognition=new SpeechRecognition();
+
+  recognition.lang="hi-IN";
+  recognition.interimResults=false;
+  recognition.continuous=false;
+
+  listening=true;
+
+  document.getElementById("voiceHint").textContent=
+  "🎙 सुन रहा हूँ... बोलिए";
+
+  recognition.onresult=function(event){
+
+    const text=event.results[0][0].transcript;
+
+    promptBox.value=text;
+
+    showChat();
+
+    sendMessage();
+
+  };
+
+  recognition.onerror=function(event){
+
+    document.getElementById("voiceHint").textContent=
+    "आवाज़ समझ नहीं आई। दोबारा प्रयास करें।";
+
+    console.log(event.error);
+
+  };
+
+  recognition.onend=function(){
+
+    listening=false;
+
+    document.getElementById("voiceHint").textContent=
+    "बोलने के लिए माइक दबाएँ";
+
+  };
+
+  try{
+
+    recognition.start();
+
+  }catch(error){
+
+    listening=false;
+
+    alert("माइक शुरू नहीं हो पाया।");
+
+  }
+
 }
+
+function stopVoice(){
+
+  if(recognition && listening){
+    recognition.stop();
+  }
+
+}
+
+// ====================================
+// VOICE OUTPUT
+// ====================================
+
+function speakText(text){
+
+  if(!window.speechSynthesis){
+
+    alert("Voice Output उपलब्ध नहीं है।");
+    return;
+
+  }
+
+  window.speechSynthesis.cancel();
+
+  const speech=new SpeechSynthesisUtterance(text);
+
+  speech.lang="hi-IN";
+  speech.rate=0.95;
+  speech.pitch=1;
+
+  window.speechSynthesis.speak(speech);
+
+}
+
+// ====================================
+// START MADHU AI
+// ====================================
 
 loadData();
+checkBackend();
+
 </script>
 
 </body>
