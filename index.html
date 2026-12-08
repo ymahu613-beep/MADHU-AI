@@ -5,961 +5,940 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
-<title>MADHU AI - Your Personal AI</title>
+<meta name="description" content="MADHU AI - Your Personal AI Assistant">
+<title>MADHU AI | Royal Edition</title>
+
+<link rel="manifest" href="./manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root{
+:root {
   --bg:#080808;
   --panel:#121212;
-  --panel2:#191919;
+  --panel2:#1b1b1b;
   --gold:#d8b15e;
   --gold2:#f6dc9a;
   --text:#f5f1e8;
   --muted:#999184;
   --border:#44351d;
   --green:#65d18a;
+  --danger:#ff7777;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
   background:var(--bg);
   color:var(--text);
-  font-family:Arial,"Noto Sans Devanagari",sans-serif;
+  font-family:Inter,"Noto Sans Devanagari",sans-serif;
   min-height:100vh;
-}
-button,textarea{font:inherit}
-button{cursor:pointer}
-.app{
-  display:flex;
-  min-height:100vh;
-  max-width:1600px;
-  margin:auto;
-}
-.sidebar{
-  width:260px;
-  background:#0d0d0d;
-  border-right:1px solid var(--border);
-  padding:20px 14px;
-  display:flex;
-  flex-direction:column;
-  gap:17px;
-  flex-shrink:0;
-}
-.logo{
-  color:var(--gold2);
-  font-size:27px;
-  font-weight:900;
-  letter-spacing:2px;
-  text-align:center;
-  padding:16px 0;
-}
-.logo small{
-  display:block;
-  color:var(--muted);
-  font-size:9px;
-  letter-spacing:4px;
-  margin-top:8px;
-}
-.newchat{
-  border:0;
-  border-radius:12px;
-  padding:14px;
-  color:#111;
-  background:linear-gradient(120deg,var(--gold2),#a8792e);
-  font-weight:bold;
-}
-.navbtn{
-  border:1px solid var(--border);
-  background:#171717;
-  color:#ddd;
-  padding:13px;
-  text-align:left;
-  border-radius:11px;
-}
-.navbtn.active{
-  color:var(--gold2);
-  border-color:var(--gold);
-}
-.history-title{
-  color:var(--muted);
-  font-size:11px;
-  margin-top:12px;
-}
-.history-item{
-  padding:11px;
-  border-radius:9px;
-  font-size:13px;
-  cursor:pointer;
   overflow:hidden;
-  white-space:nowrap;
-  text-overflow:ellipsis;
 }
-.history-item:hover{background:#252525}
-.profile{
-  margin-top:auto;
-  border:1px solid var(--border);
-  padding:14px;
-  border-radius:12px;
-  color:var(--gold2);
-  font-size:13px;
-}
-.profile small{
-  display:block;
-  color:var(--muted);
-  margin-top:5px;
-}
-.main{
-  flex:1;
-  min-width:0;
-  display:flex;
-  flex-direction:column;
-  height:100vh;
-}
-.topbar{
-  height:65px;
-  flex-shrink:0;
-  border-bottom:1px solid #292319;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:0 22px;
-}
-.topbar h2{
-  color:var(--gold2);
-  font-size:19px;
-}
-.status{
-  color:var(--green);
-  font-size:11px;
-}
-.content{
-  flex:1;
+
+button,input,textarea {font:inherit}
+button {cursor:pointer}
+
+.app {
   width:100%;
-  max-width:950px;
+  max-width:1000px;
+  height:100dvh;
   margin:auto;
-  padding:25px 20px 12px;
   display:flex;
   flex-direction:column;
-  min-height:0;
+  position:relative;
+  background:var(--bg);
 }
-.welcome{
-  text-align:center;
-  margin:auto 0;
+
+header {
+  min-height:76px;
+  padding:12px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  background:#0b0b0b;
 }
-.orb{
-  height:105px;
-  width:105px;
-  margin:0 auto 22px;
-  border-radius:50%;
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo {
+  height:45px;
+  width:45px;
+  border:1px solid var(--gold);
+  border-radius:14px;
   display:grid;
   place-items:center;
-  color:#180f04;
-  font-size:44px;
-  font-weight:900;
-  background:radial-gradient(circle at 35% 30%,#fff0b7,#c2943e 50%,#33200b 85%);
-  box-shadow:0 0 45px #c2934055;
-}
-.welcome h1{
-  font-size:29px;
   color:var(--gold2);
-  margin-bottom:12px;
+  font-size:27px;
+  font-weight:800;
+  background:linear-gradient(145deg,#332713,#0e0d0b);
 }
-.welcome p{
+
+.brand h1 {
+  font-size:19px;
+  letter-spacing:1.5px;
+}
+
+.brand small {
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.header-actions {
+  display:flex;
+  gap:9px;
+}
+
+.icon-btn {
+  width:40px;
+  height:40px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:var(--gold2);
+  font-size:18px;
+}
+
+.status {
+  font-size:11px;
+  color:var(--green);
+  text-align:center;
+  padding:7px;
+  border-bottom:1px solid #211d16;
+}
+
+main {
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  padding:20px 16px 25px;
+  scroll-behavior:smooth;
+}
+
+.welcome {
+  text-align:center;
+  margin:45px auto 30px;
+  max-width:520px;
+}
+
+.welcome-logo {
+  width:85px;
+  height:85px;
+  border-radius:25px;
+  border:1px solid var(--gold);
+  margin:0 auto 18px;
+  display:grid;
+  place-items:center;
+  font-size:48px;
+  font-weight:800;
+  color:var(--gold2);
+  background:linear-gradient(145deg,#392b14,#111);
+  box-shadow:0 0 35px #d8b15e17;
+}
+
+.welcome h2 {
+  font-size:27px;
+  letter-spacing:2px;
+  color:var(--gold2);
+}
+
+.welcome p {
+  margin-top:10px;
   color:var(--muted);
   font-size:14px;
   line-height:1.8;
 }
-.suggestions{
+
+.suggestions {
   display:grid;
-  grid-template-columns:repeat(2,1fr);
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:10px;
+  max-width:520px;
   margin:25px auto;
-  max-width:600px;
 }
-.suggestion{
-  background:#151515;
+
+.suggestion {
+  padding:13px;
   border:1px solid var(--border);
-  color:#e7d9bc;
-  padding:15px;
-  border-radius:12px;
+  border-radius:13px;
+  background:var(--panel);
+  color:var(--text);
   text-align:left;
   font-size:13px;
+  line-height:1.5;
 }
-.suggestion:hover{border-color:var(--gold)}
-.messages{
-  flex:1;
-  min-height:0;
-  overflow-y:auto;
-  display:flex;
-  flex-direction:column;
-  gap:17px;
-  padding:10px 0 22px;
+
+.suggestion:active {border-color:var(--gold)}
+
+.message {
+  max-width:85%;
+  margin:18px 0;
+  animation:appear .2s ease;
 }
-.message{
-  max-width:88%;
-  padding:15px;
-  border-radius:16px;
-  font-size:15px;
-  line-height:1.8;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(7px)}
+  to {opacity:1;transform:translateY(0)}
 }
-.user{
-  align-self:flex-end;
-  background:#392b18;
-  border:1px solid #76582c;
-}
-.ai{
-  align-self:flex-start;
-  background:#171717;
-  border:1px solid #393025;
-}
-.msglabel{
-  display:block;
-  color:var(--gold2);
+
+.message.user {margin-left:auto}
+
+.message-label {
+  color:var(--gold);
   font-size:10px;
-  letter-spacing:1px;
-  margin-bottom:8px;
+  letter-spacing:1.5px;
+  margin-bottom:7px;
+  text-transform:uppercase;
 }
-.msgactions{
+
+.bubble {
+  padding:13px 15px;
+  border:1px solid #35302a;
+  border-radius:15px;
+  background:var(--panel);
+  font-size:14px;
+  line-height:1.8;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+}
+
+.user .bubble {
+  background:#302518;
+  border-color:#72552b;
+}
+
+.message-tools {
   display:flex;
   gap:8px;
-  margin-top:12px;
-  flex-wrap:wrap;
+  margin-top:7px;
 }
-.mini{
-  border:1px solid var(--border);
-  border-radius:20px;
-  background:#202020;
-  color:var(--gold2);
-  padding:7px 12px;
-  font-size:11px;
+
+.message-tools button {
+  background:transparent;
+  color:var(--muted);
+  border:0;
+  font-size:12px;
+  padding:5px;
 }
-.input-area{
-  flex-shrink:0;
-  padding-top:10px;
+
+.typing {
+  color:var(--gold);
+  font-size:13px;
+  padding:12px;
 }
-.modebar{
+
+.composer-area {
+  padding:10px 15px 8px;
+  background:linear-gradient(transparent,#080808 15%);
+}
+
+.modes {
   display:flex;
-  gap:9px;
+  gap:10px;
   margin-bottom:12px;
 }
-.mode{
-  background:#171717;
-  color:#c8bda8;
+
+.mode-btn {
   border:1px solid var(--border);
-  padding:10px 16px;
-  border-radius:25px;
+  border-radius:30px;
+  padding:11px 17px;
+  color:#c6bfae;
+  background:var(--panel);
   font-size:13px;
 }
-.mode.active{
+
+.mode-btn.active {
   background:var(--gold);
-  color:#111;
-  font-weight:bold;
+  color:#171109;
+  font-weight:700;
 }
-.inputbox{
-  display:flex;
-  gap:9px;
-  align-items:flex-end;
-  padding:10px;
-  background:#151515;
-  border:1px solid #514024;
-  border-radius:18px;
-}
-textarea{
-  flex:1;
-  min-width:0;
-  min-height:44px;
-  max-height:140px;
-  resize:none;
-  outline:none;
-  border:0;
-  background:transparent;
-  color:white;
-  padding:12px 5px;
-  font-size:15px;
-}
-textarea::placeholder{color:#777}
-.action{
-  width:44px;
-  height:44px;
-  flex-shrink:0;
+
+.composer {
   border:1px solid var(--border);
-  background:#222;
-  color:var(--gold2);
-  border-radius:12px;
-  font-size:18px;
-}
-.send{
-  background:linear-gradient(130deg,#f6dc9a,#b17e2d);
-  color:#111;
-  border:0;
-}
-.footer{
-  text-align:center;
-  color:#777;
-  font-size:10px;
-  padding:12px 0 4px;
-}
-.voice-screen{
-  display:none;
-  margin:auto;
-  text-align:center;
-}
-.voice-screen h2{
-  color:var(--gold2);
-  margin:15px;
-}
-.voice-circle{
-  width:120px;
-  height:120px;
-  border-radius:50%;
-  border:4px solid #765629;
-  background:radial-gradient(circle,#ffe7a2,#a8792e);
-  font-size:45px;
-}
-.voice-hint{
-  color:var(--muted);
-  font-size:13px;
-  margin:20px;
-}
-.typing{
-  color:var(--gold2);
-  font-size:13px;
+  background:#111;
+  border-radius:20px;
   padding:10px;
+  display:flex;
+  align-items:flex-end;
+  gap:8px;
+  box-shadow:0 0 25px #0008;
 }
-.hidden{display:none!important}
-@media(max-width:700px){
-  .sidebar{display:none}
-  .main{height:100dvh}
-  .topbar{height:60px;padding:0 13px}
-  .content{padding:18px 13px 8px}
-  .welcome h1{font-size:25px}
-  .suggestions{grid-template-columns:1fr}
-  .message{max-width:95%;font-size:14px}
-  .action{width:42px;height:42px}
+
+#prompt {
+  flex:1;
+  width:100%;
+  min-width:0;
+  min-height:48px;
+  max-height:130px;
+  resize:none;
+  border:0;
+  outline:none;
+  color:var(--text);
+  background:transparent;
+  padding:12px 8px;
+  font-size:14px;
+  line-height:1.6;
+}
+
+#prompt::placeholder {color:#777}
+
+.action-btn {
+  width:48px;
+  height:48px;
+  flex-shrink:0;
+  border-radius:14px;
+  border:1px solid var(--border);
+  background:#201c16;
+  color:var(--gold2);
+  font-size:20px;
+}
+
+.send-btn {
+  background:linear-gradient(145deg,#f5d88e,#c99b42);
+  color:#171109;
+  font-size:22px;
+  font-weight:800;
+}
+
+.action-btn:disabled {
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+.footer {
+  text-align:center;
+  color:#716b60;
+  font-size:11px;
+  padding:12px 5px 8px;
+}
+
+.footer span {color:var(--gold)}
+
+.toast {
+  position:absolute;
+  bottom:160px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#302719;
+  color:var(--gold2);
+  padding:11px 18px;
+  border:1px solid var(--gold);
+  border-radius:20px;
+  font-size:12px;
+  display:none;
+  z-index:10;
+  max-width:90%;
+  text-align:center;
+}
+
+@media(min-width:700px) {
+  .app {border-left:1px solid #29231a;border-right:1px solid #29231a}
+  header {padding:15px 25px}
+  main {padding:30px}
+  .composer-area {padding:12px 30px}
+  .message {max-width:75%}
+}
+
+@media(max-height:650px) {
+  .welcome {margin:15px auto}
+  .welcome-logo {width:60px;height:60px;font-size:35px}
+  .welcome h2 {font-size:22px}
 }
 </style>
 </head>
 
 <body>
-
 <div class="app">
 
-<aside class="sidebar">
-
-  <div class="logo">
-    ✦ MADHU AI
-    <small>YOUR AI ASSISTANT</small>
+<header>
+  <div class="brand">
+    <div class="logo">M</div>
+    <div>
+      <h1>MADHU AI</h1>
+      <small>ROYAL EDITION</small>
+    </div>
   </div>
 
-  <button class="newchat" onclick="newChat()">＋ New Chat</button>
-
-  <button class="navbtn active" id="sideChat" onclick="showChat()">
-    ✦ AI Chat
-  </button>
-
-  <button class="navbtn" id="sideVoice" onclick="showVoice()">
-    🎙 Voice Assistant
-  </button>
-
-  <div class="history-title">RECENT CHATS</div>
-  <div id="history"></div>
-
-  <div class="profile">
-    ◉ MADHU AI
-    <small>Gemini AI Connected</small>
-    <small>Royal Edition</small>
+  <div class="header-actions">
+    <button class="icon-btn" id="newChat" title="New Chat">＋</button>
+    <button class="icon-btn" id="historyBtn" title="Chat History">◷</button>
   </div>
-
-</aside>
-
-<main class="main">
-
-<header class="topbar">
-  <h2>✦ MADHU AI</h2>
-  <div class="status" id="status">● CONNECTING</div>
 </header>
 
-<section class="content">
+<div class="status" id="status">● MADHU AI READY</div>
 
-  <div class="welcome" id="welcome">
-    <div class="orb">M</div>
-    <h1>नमस्कार! MADHU AI</h1>
-    <p>
-      आपका अपना स्मार्ट AI Assistant।<br>
-      आज मैं आपकी क्या मदद कर सकता हूँ?
-    </p>
+<main id="chatArea">
+  <section class="welcome" id="welcome">
+    <div class="welcome-logo">M</div>
+    <h2>WELCOME TO MADHU AI</h2>
+    <p>आपका अपना Personal AI Assistant।<br>
+    मुझसे कुछ भी पूछिए, मैं आपकी मदद के लिए तैयार हूँ।</p>
 
     <div class="suggestions">
-      <button class="suggestion"
-      onclick="ask('मेरे लिए एक सुंदर गोंडी गाना लिखिए')">
-      🎵 गोंडी गाना लिखें
-      </button>
-
-      <button class="suggestion"
-      onclick="ask('मेरे YouTube चैनल के लिए SEO तैयार करें')">
-      ▶ YouTube SEO
-      </button>
-
-      <button class="suggestion"
-      onclick="ask('एक सिनेमैटिक वीडियो स्क्रिप्ट लिखें')">
-      🎬 वीडियो स्क्रिप्ट
-      </button>
-
-      <button class="suggestion"
-      onclick="ask('एक शानदार Instagram कैप्शन लिखें')">
-      📱 Instagram Caption
-      </button>
+      <button class="suggestion" data-prompt="नमस्ते MADHU AI, अपना परिचय दीजिए।">✦ अपना परिचय दीजिए</button>
+      <button class="suggestion" data-prompt="एक शानदार गोंडी गाना लिखने में मेरी मदद करो।">♫ गोंडी गाना लिखिए</button>
+      <button class="suggestion" data-prompt="मुझे एक शानदार वीडियो स्क्रिप्ट बनाकर दीजिए।">▶ वीडियो स्क्रिप्ट</button>
+      <button class="suggestion" data-prompt="मुझे वेबसाइट बनाने में मदद कीजिए।">⌘ कोडिंग सहायता</button>
     </div>
-  </div>
-
-  <div class="messages hidden" id="messages"></div>
-
-  <div class="voice-screen" id="voiceScreen">
-    <div class="orb">M</div>
-    <h2>MADHU AI Voice</h2>
-    <button class="voice-circle" onclick="startVoice()">🎙</button>
-    <div class="voice-hint" id="voiceHint">
-      बोलने के लिए माइक दबाएँ
-    </div>
-    <button class="mode" onclick="stopVoice()">■ Stop</button>
-  </div>
-
-  <div class="input-area" id="inputArea">
-
-    <div class="modebar">
-      <button class="mode active" id="chatMode" onclick="showChat()">
-        ✦ Chat Mode
-      </button>
-      <button class="mode" id="voiceMode" onclick="showVoice()">
-        🎙 Voice Mode
-      </button>
-    </div>
-
-    <div class="inputbox">
-
-      <textarea id="prompt"
-      rows="1"
-      placeholder="MADHU AI से कुछ पूछें..."
-      oninput="resizeInput(this)"
-      onkeydown="handleKey(event)"></textarea>
-
-      <button class="action" onclick="startVoice()">🎙</button>
-
-      <button class="action send" id="sendBtn" onclick="sendMessage()">
-        ➤
-      </button>
-
-    </div>
-
-    <div class="footer">
-      MADHU AI · Powered by Gemini · Royal Edition
-    </div>
-
-  </div>
-
-</section>
+  </section>
 </main>
+
+<div class="composer-area">
+  <div class="modes">
+    <button class="mode-btn active" id="chatMode">✦ Chat Mode</button>
+    <button class="mode-btn" id="voiceMode">🎙 Voice Mode</button>
+  </div>
+
+  <div class="composer">
+    <textarea id="prompt" rows="1"
+      placeholder="MADHU AI से कुछ पूछें..."></textarea>
+
+    <button class="action-btn" id="micBtn" title="Voice Input">🎙</button>
+    <button class="action-btn send-btn" id="sendBtn" title="Send">➤</button>
+  </div>
+
+  <div class="footer">
+    MADHU AI · Powered by Gemini · <span>Royal Edition</span>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
 </div>
 
 <script>
+"use strict";
 
-// ====================================
-// MADHU AI CONFIGURATION
-// ====================================
+/* ==============================
+   MADHU AI CONFIGURATION
+================================ */
 
 const API_URL =
-"https://madhu-ai-api.ymahu613.workers.dev/chat";
+  "https://madhu-ai-api.ymahu613.workers.dev/chat";
 
-const STATUS_URL =
-"https://madhu-ai-api.ymahu613.workers.dev/";
+const STORAGE_KEY = "madhu_ai_royal_history_v1";
 
-const STORAGE_KEY = "MADHU_AI_HISTORY_V2";
+const SYSTEM_NOTE =
+  "आप MADHU AI हैं। हिंदी में स्पष्ट, उपयोगी और विनम्र जवाब दें। जरूरत के अनुसार English भी समझें।";
 
-let currentChat = [];
-let chatData = [];
-let chatId = null;
-let recognition = null;
-let listening = false;
-let busy = false;
+/* ==============================
+   ELEMENTS
+================================ */
 
-const messages = document.getElementById("messages");
+const chatArea = document.getElementById("chatArea");
 const welcome = document.getElementById("welcome");
 const promptBox = document.getElementById("prompt");
-const voiceScreen = document.getElementById("voiceScreen");
-const inputArea = document.getElementById("inputArea");
-const statusText = document.getElementById("status");
+const sendBtn = document.getElementById("sendBtn");
+const micBtn = document.getElementById("micBtn");
+const toastBox = document.getElementById("toast");
+const statusBox = document.getElementById("status");
 
-// ====================================
-// BACKEND CONNECTION TEST
-// ====================================
+const chatModeBtn = document.getElementById("chatMode");
+const voiceModeBtn = document.getElementById("voiceMode");
 
-async function checkBackend(){
+let messages = [];
+let isLoading = false;
+let currentMode = "chat";
+let recognition = null;
+let listening = false;
 
-  try{
+/* ==============================
+   UTILITIES
+================================ */
 
-    const res = await fetch(STATUS_URL);
-    const data = await res.json();
+function showToast(message) {
+  toastBox.textContent = message;
+  toastBox.style.display = "block";
 
-    if(data.status === "online"){
-      statusText.textContent = "● ONLINE";
-    }else{
-      statusText.textContent = "● CHECK CONNECTION";
-    }
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => {
+    toastBox.style.display = "none";
+  }, 2800);
+}
 
-  }catch(error){
+function setStatus(message, color) {
+  statusBox.textContent = "● " + message;
+  statusBox.style.color = color || "#65d18a";
+}
 
-    statusText.textContent = "● OFFLINE";
-    console.log("Backend status:",error);
+function scrollBottom() {
+  chatArea.scrollTop = chatArea.scrollHeight;
+}
 
+function saveHistory() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+  } catch (error) {
+    console.warn("History could not be saved:", error);
   }
 }
 
-// ====================================
-// CHAT INTERFACE
-// ====================================
-
-function showChat(){
-
-  voiceScreen.style.display="none";
-  messages.classList.toggle("hidden",currentChat.length===0);
-  welcome.style.display=currentChat.length ? "none":"block";
-  inputArea.style.display="block";
-
-  document.getElementById("chatMode").classList.add("active");
-  document.getElementById("voiceMode").classList.remove("active");
-
-  document.getElementById("sideChat").classList.add("active");
-  document.getElementById("sideVoice").classList.remove("active");
-
+function hideWelcome() {
+  if (welcome) welcome.style.display = "none";
 }
 
-function showVoice(){
+/* ==============================
+   MESSAGE DISPLAY
+================================ */
 
-  welcome.style.display="none";
-  messages.classList.add("hidden");
-  voiceScreen.style.display="block";
-  inputArea.style.display="block";
+function addMessage(role, text) {
+  hideWelcome();
 
-  document.getElementById("chatMode").classList.remove("active");
-  document.getElementById("voiceMode").classList.add("active");
+  const wrapper = document.createElement("div");
+  wrapper.className = "message " +
+    (role === "user" ? "user" : "assistant");
 
-  document.getElementById("sideChat").classList.remove("active");
-  document.getElementById("sideVoice").classList.add("active");
+  const label = document.createElement("div");
+  label.className = "message-label";
+  label.textContent = role === "user" ? "YOU" : "MADHU AI";
 
-}
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+  bubble.textContent = text;
 
-function resizeInput(el){
+  wrapper.appendChild(label);
+  wrapper.appendChild(bubble);
 
-  el.style.height="auto";
-  el.style.height=Math.min(el.scrollHeight,140)+"px";
+  if (role !== "user") {
+    const tools = document.createElement("div");
+    tools.className = "message-tools";
 
-}
+    const copy = document.createElement("button");
+    copy.textContent = "▢ Copy";
 
-function handleKey(e){
-
-  if(e.key==="Enter"&&!e.shiftKey){
-    e.preventDefault();
-    sendMessage();
-  }
-
-}
-
-// ====================================
-// DISPLAY MESSAGE
-// ====================================
-
-function addMessage(text,type){
-
-  const box=document.createElement("div");
-  box.className="message "+type;
-
-  const label=document.createElement("span");
-  label.className="msglabel";
-  label.textContent=type==="user"?"YOU":"MADHU AI";
-
-  const content=document.createElement("div");
-  content.textContent=text;
-
-  box.appendChild(label);
-  box.appendChild(content);
-
-  if(type==="ai"){
-
-    const actions=document.createElement("div");
-    actions.className="msgactions";
-
-    const speak=document.createElement("button");
-    speak.className="mini";
-    speak.textContent="🔊 सुनें";
-    speak.onclick=()=>speakText(text);
-
-    const copy=document.createElement("button");
-    copy.className="mini";
-    copy.textContent="📋 Copy";
-    copy.onclick=()=>{
-      if(navigator.clipboard){
-        navigator.clipboard.writeText(text);
-      }else{
-        alert("इस ब्राउज़र में Copy सुविधा उपलब्ध नहीं है।");
+    copy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("जवाब कॉपी हो गया");
+      } catch {
+        showToast("कॉपी उपलब्ध नहीं है");
       }
     };
 
-    actions.appendChild(speak);
-    actions.appendChild(copy);
-    box.appendChild(actions);
+    const speak = document.createElement("button");
+    speak.textContent = "🔊 सुनें";
+    speak.onclick = () => speakText(text);
 
+    tools.append(copy, speak);
+    wrapper.appendChild(tools);
   }
 
-  messages.appendChild(box);
-
-  welcome.style.display="none";
-  messages.classList.remove("hidden");
-
-  messages.scrollTop=messages.scrollHeight;
-
+  chatArea.appendChild(wrapper);
+  scrollBottom();
+  return wrapper;
 }
 
-// ====================================
-// SEND MESSAGE TO REAL GEMINI AI
-// ====================================
+function showTyping() {
+  const el = document.createElement("div");
+  el.className = "typing";
+  el.id = "typing";
+  el.textContent = "MADHU AI जवाब तैयार कर रहा है...";
+  chatArea.appendChild(el);
+  scrollBottom();
+}
 
-async function sendMessage(){
+function removeTyping() {
+  const el = document.getElementById("typing");
+  if (el) el.remove();
+}
 
-  const text=promptBox.value.trim();
+/* ==============================
+   API CONNECTION
+================================ */
 
-  if(!text || busy)return;
+async function askAI() {
+  const text = promptBox.value.trim();
 
-  promptBox.value="";
-  resizeInput(promptBox);
+  if (!text || isLoading) return;
 
-  currentChat.push({
-    role:"user",
-    text:text
+  if (text.length > 12000) {
+    showToast("कृपया संदेश छोटा रखें");
+    return;
+  }
+
+  messages.push({
+    role: "user",
+    text: text
   });
 
-  addMessage(text,"user");
+  addMessage("user", text);
 
-  busy=true;
+  promptBox.value = "";
+  promptBox.style.height = "48px";
 
-  const sendBtn=document.getElementById("sendBtn");
-  sendBtn.disabled=true;
-  sendBtn.textContent="...";
+  saveHistory();
 
-  const typing=document.createElement("div");
-  typing.className="typing";
-  typing.textContent="✦ MADHU AI जवाब तैयार कर रहा है...";
-  messages.appendChild(typing);
+  isLoading = true;
+  sendBtn.disabled = true;
+  setStatus("CONNECTING TO MADHU AI...", "#d8b15e");
+  showTyping();
 
-  try{
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 90000);
 
-    const response=await fetch(API_URL,{
+    let response;
 
-      method:"POST",
+    try {
+      response = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          messages: [
+            {
+              role: "user",
+              text: SYSTEM_NOTE
+            },
+            ...messages
+          ]
+        }),
+        signal: controller.signal
+      });
+    } finally {
+      clearTimeout(timeout);
+    }
 
-      headers:{
-        "Content-Type":"application/json"
-      },
+    const data = await response.json();
 
-      body:JSON.stringify({
-        messages:currentChat.slice(-12)
-      })
-
-    });
-
-    const data=await response.json();
-
-    if(!response.ok){
+    if (!response.ok) {
       throw new Error(
-        data.details || data.error || "AI connection failed"
+        data.error || data.message ||
+        "Server Error: " + response.status
       );
     }
 
-    if(!data.reply){
-      throw new Error("AI ने कोई जवाब नहीं दिया।");
+    const answer =
+      data.reply || data.response || data.text;
+
+    if (!answer || typeof answer !== "string") {
+      throw new Error("AI से सही जवाब प्राप्त नहीं हुआ।");
     }
 
-    typing.remove();
-
-    currentChat.push({
-      role:"ai",
-      text:data.reply
+    messages.push({
+      role: "ai",
+      text: answer
     });
 
-    addMessage(data.reply,"ai");
-
+    removeTyping();
+    addMessage("ai", answer);
     saveHistory();
 
-  }catch(error){
+    setStatus("MADHU AI ONLINE", "#65d18a");
 
-    typing.textContent=
-    "MADHU AI कनेक्शन में समस्या है: "+error.message;
-
-    console.error("MADHU AI Error:",error);
-
-  }finally{
-
-    busy=false;
-    sendBtn.disabled=false;
-    sendBtn.textContent="➤";
-
-  }
-
-}
-
-// ====================================
-// QUICK SUGGESTIONS
-// ====================================
-
-function ask(text){
-
-  promptBox.value=text;
-  sendMessage();
-
-}
-
-// ====================================
-// NEW CHAT
-// ====================================
-
-function newChat(){
-
-  if(currentChat.length){
-    saveHistory();
-  }
-
-  currentChat=[];
-  chatId=null;
-
-  messages.innerHTML="";
-  promptBox.value="";
-
-  showChat();
-
-}
-
-// ====================================
-// CHAT HISTORY
-// ====================================
-
-function loadData(){
-
-  try{
-
-    chatData=JSON.parse(
-      localStorage.getItem(STORAGE_KEY)||"[]"
-    );
-
-    if(!Array.isArray(chatData)){
-      chatData=[];
+    if (currentMode === "voice") {
+      speakText(answer);
     }
 
-  }catch(error){
+  } catch (error) {
+    removeTyping();
 
-    chatData=[];
+    let message = error.message || "Connection Error";
 
+    if (error.name === "AbortError") {
+      message = "जवाब आने में ज्यादा समय लगा। दोबारा कोशिश करें।";
+    }
+
+    addMessage("ai", "माफ कीजिए, MADHU AI में समस्या आई:\n" + message);
+    setStatus("CONNECTION ERROR", "#ff7777");
+
+  } finally {
+    isLoading = false;
+    sendBtn.disabled = false;
+    promptBox.focus();
   }
-
-  updateHistory();
-
 }
 
-function saveHistory(){
+/* ==============================
+   TEXT TO SPEECH
+================================ */
 
-  if(!currentChat.length)return;
-
-  if(!chatId){
-    chatId=Date.now();
-  }
-
-  const item={
-    id:chatId,
-    title:currentChat[0].text.substring(0,40),
-    messages:currentChat
-  };
-
-  const index=chatData.findIndex(
-    c=>c.id===chatId
-  );
-
-  if(index>=0){
-    chatData[index]=item;
-  }else{
-    chatData.unshift(item);
-  }
-
-  chatData=chatData.slice(0,30);
-
-  try{
-
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(chatData)
-    );
-
-  }catch(error){
-
-    console.log("History storage unavailable");
-
-  }
-
-  updateHistory();
-
-}
-
-function updateHistory(){
-
-  const history=document.getElementById("history");
-  history.innerHTML="";
-
-  chatData.forEach(item=>{
-
-    const div=document.createElement("div");
-    div.className="history-item";
-    div.textContent="▸ "+item.title;
-
-    div.onclick=()=>loadChat(item.id);
-
-    history.appendChild(div);
-
-  });
-
-}
-
-function loadChat(id){
-
-  const item=chatData.find(c=>c.id===id);
-
-  if(!item)return;
-
-  chatId=id;
-  currentChat=[...item.messages];
-
-  messages.innerHTML="";
-
-  currentChat.forEach(m=>{
-    addMessage(m.text,m.role);
-  });
-
-  showChat();
-
-}
-
-// ====================================
-// VOICE INPUT
-// ====================================
-
-function startVoice(){
-
-  const SpeechRecognition=
-  window.SpeechRecognition||
-  window.webkitSpeechRecognition;
-
-  if(!SpeechRecognition){
-
-    alert("Voice Recognition के लिए Chrome ब्राउज़र इस्तेमाल करें।");
+function speakText(text) {
+  if (!("speechSynthesis" in window)) {
+    showToast("इस ब्राउज़र में Voice उपलब्ध नहीं है");
     return;
-
-  }
-
-  if(listening)return;
-
-  recognition=new SpeechRecognition();
-
-  recognition.lang="hi-IN";
-  recognition.interimResults=false;
-  recognition.continuous=false;
-
-  listening=true;
-
-  document.getElementById("voiceHint").textContent=
-  "🎙 सुन रहा हूँ... बोलिए";
-
-  recognition.onresult=function(event){
-
-    const text=event.results[0][0].transcript;
-
-    promptBox.value=text;
-
-    showChat();
-
-    sendMessage();
-
-  };
-
-  recognition.onerror=function(event){
-
-    document.getElementById("voiceHint").textContent=
-    "आवाज़ समझ नहीं आई। दोबारा प्रयास करें।";
-
-    console.log(event.error);
-
-  };
-
-  recognition.onend=function(){
-
-    listening=false;
-
-    document.getElementById("voiceHint").textContent=
-    "बोलने के लिए माइक दबाएँ";
-
-  };
-
-  try{
-
-    recognition.start();
-
-  }catch(error){
-
-    listening=false;
-
-    alert("माइक शुरू नहीं हो पाया।");
-
-  }
-
-}
-
-function stopVoice(){
-
-  if(recognition && listening){
-    recognition.stop();
-  }
-
-}
-
-// ====================================
-// VOICE OUTPUT
-// ====================================
-
-function speakText(text){
-
-  if(!window.speechSynthesis){
-
-    alert("Voice Output उपलब्ध नहीं है।");
-    return;
-
   }
 
   window.speechSynthesis.cancel();
 
-  const speech=new SpeechSynthesisUtterance(text);
+  const cleanText = text.slice(0, 5000);
+  const utterance = new SpeechSynthesisUtterance(cleanText);
 
-  speech.lang="hi-IN";
-  speech.rate=0.95;
-  speech.pitch=1;
+  utterance.lang = /[\u0900-\u097F]/.test(cleanText)
+    ? "hi-IN" : "en-IN";
 
-  window.speechSynthesis.speak(speech);
+  utterance.rate = 0.95;
+  utterance.pitch = 1;
 
+  window.speechSynthesis.speak(utterance);
 }
 
-// ====================================
-// START MADHU AI
-// ====================================
+/* ==============================
+   SPEECH RECOGNITION
+================================ */
 
-loadData();
-checkBackend();
+const SpeechRecognition =
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
 
-</script>
+if (SpeechRecognition) {
+  recognition = new SpeechRecognition();
+  recognition.lang = "hi-IN";
+  recognition.continuous = false;
+  recognition.interimResults = true;
 
-</body>
-</html>
+  recognition.onstart = () => {
+    listening = true;
+    micBtn.textContent = "🔴";
+    showToast("बोलिए, MADHU AI सुन रहा है");
+  };
+
+  recognition.onresult = (event) => {
+    let result = "";
+
+    for (
+      let i = event.resultIndex;
+      i < event.results.length;
+      i++
+    ) {
+      result += event.results[i][0].transcript;
+    }
+
+    promptBox.value = result;
+    promptBox.style.height = "auto";
+    promptBox.style.height =
+      Math.min(promptBox.scrollHeight, 130) + "px";
+  };
+
+  recognition.onerror = (event) => {
+    showToast("Voice Error: " + event.error);
+  };
+
+  recognition.onend = () => {
+    listening = false;
+    micBtn.textContent = "🎙";
+  };
+}
+
+function toggleMic() {
+  if (!recognition) {
+    showToast("Voice Input के लिए Chrome इस्तेमाल करें");
+    return;
+  }
+
+  if (listening) {
+    recognition.stop();
+    return;
+  }
+
+  recognition.lang = "hi-IN";
+
+  try {
+    recognition.start();
+  } catch (error) {
+    showToast("माइक शुरू नहीं हो पाया");
+  }
+}
+
+/* ==============================
+   MODE SWITCH
+================================ */
+
+function setMode(mode) {
+  currentMode = mode;
+
+  chatModeBtn.classList.toggle("active", mode === "chat");
+  voiceModeBtn.classList.toggle("active", mode === "voice");
+
+  if (mode === "voice") {
+    showToast("Voice Mode चालू हुआ");
+    promptBox.placeholder = "बोलें या लिखें...";
+  } else {
+    promptBox.placeholder = "MADHU AI से कुछ पूछें...";
+    window.speechSynthesis?.cancel();
+  }
+}
+
+/* ==============================
+   NEW CHAT
+================================ */
+
+function newChat() {
+  if (isLoading) {
+    showToast("पहले मौजूदा जवाब पूरा होने दें");
+    return;
+  }
+
+  messages = [];
+  chatArea.innerHTML = "";
+
+  const section = document.createElement("section");
+  section.className = "welcome";
+  section.id = "welcome";
+
+  section.innerHTML = `
+    <div class="welcome-logo">M</div>
+    <h2>WELCOME TO MADHU AI</h2>
+    <p>आपका अपना Personal AI Assistant।<br>
+    मुझसे कुछ भी पूछिए, मैं आपकी मदद के लिए तैयार हूँ।</p>
+    <div class="suggestions">
+      <button class="suggestion" data-prompt="नमस्ते MADHU AI, अपना परिचय दीजिए।">✦ अपना परिचय दीजिए</button>
+      <button class="suggestion" data-prompt="एक शानदार गोंडी गाना लिखने में मेरी मदद करो।">♫ गोंडी गाना लिखिए</button>
+      <button class="suggestion" data-prompt="मुझे एक शानदार वीडियो स्क्रिप्ट बनाकर दीजिए।">▶ वीडियो स्क्रिप्ट</button>
+      <button class="suggestion" data-prompt="मुझे वेबसाइट बनाने में मदद कीजिए।">⌘ कोडिंग सहायता</button>
+    </div>
+  `;
+
+  chatArea.appendChild(section);
+  saveHistory();
+  showToast("नई चैट शुरू हो गई");
+}
+
+function showHistory() {
+  if (!messages.length) {
+    showToast("अभी कोई Chat History नहीं है");
+    return;
+  }
+
+  const choice = confirm(
+    "पुरानी चैट देखने के लिए OK दबाएँ।\n" +
+    "नई चैट के लिए Cancel दबाएँ।"
+  );
+
+  if (!choice) {
+    newChat();
+    return;
+  }
+
+  chatArea.innerHTML = "";
+
+  messages.forEach(item => {
+    addMessage(item.role, item.text);
+  });
+
+  showToast("Chat History खुल गई");
+}
+
+/* ==============================
+   EVENTS
+================================ */
+
+sendBtn.addEventListener("click", askAI);
+micBtn.addEventListener("click", toggleMic);
+
+chatModeBtn.addEventListener("click", () => {
+  setMode("chat");
+});
+
+voiceModeBtn.addEventListener("click", () => {
+  setMode("voice");
+});
+
+document.getElementById("newChat")
+  .addEventListener("click", newChat);
+
+document.getElementById("historyBtn")
+  .addEventListener("click", showHistory);
+
+promptBox.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    askAI();
+  }
+});
+
+promptBox.addEventListener("input", () => {
+  promptBox.style.height = "48px";
+  promptBox.style.height =
+    Math.min(promptBox.scrollHeight, 130) + "px";
+});
+
+document.addEventListener("click", event => {
+  const button = event.target.closest("[data-prompt]");
+
+  if (button) {
+    promptBox.value = button.dataset.prompt;
+    askAI();
+  }
+});
+
+/* ==============================
+   LOAD SAVED CHAT
+================================ */
+
+function loadHistory() {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(STORAGE_KEY) || "[]"
+    );
+
+    if (!Array.isArray(saved)) return;
+
+    messages = saved.filter(item =>
+      item &&
+      ["user", "ai"].includes(item.role) &&
+      typeof item.text === "string"
+    );
+
+    if (messages.length) {
+      hideWelcome();
+
+      messages.forEach(item => {
+        addMessage(item.role, item.text);
+      });
+    }
+
+  } catch (error) {
+    console.warn("History loading error:", error);
+    messages = [];
+  }
+}
+
+/* ==============================
+   BACKEND HEALTH CHECK
+================================ */
+
+async function checkBackend() {
+  try {
+    const response = await fetch(
+      "https://madhu-ai-api.ymahu613.workers.dev/",
+      {method:"GET"}
+    );
+
+    if (!response.ok) throw new Error("Offline");
+
+    const data = await response.json();
+
+    if (data.status === "online") {
+      setStatus("MADHU AI ONLINE", "#65d18a");
+    } else {
+      setStatus("BACKEND RESPONSE RECEIVED", "#d8b15e");
+    }
+
+  } catch {
+    setStatus("BACKEND CHECK FAILED - CHAT MAY STILL WORK", "#d8b15e");
+  }
+}
+
+/* ==============================
+   PWA INSTALL
+================================ */
+
+let deferredInstall = null;
+
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  deferredInstall = event;
+  showToast("MADHU AI को मोबाइल में Install किया जा सकता है");
+});
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      
